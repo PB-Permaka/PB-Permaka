@@ -1,0 +1,2785 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PB Permaka — Portal & Patungan</title>
+  <!-- Font Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* =========================================================
+       VARIABEL TEMA (DEFAULT: LIGHT MODE BERSIH & SEGAR)
+       ========================================================= */
+    :root {
+      --bg: #f4f7f5;
+      --surface: #ffffff;
+      --surface-subtle: #eef3f0;
+      --border: #e2e8e4;
+      --text-main: #111827;
+      --text-muted: #4b5563;
+      --accent: #1f6f54;
+      --accent-hover: #185842;
+      --accent-soft: rgba(31, 111, 84, 0.10);
+      --accent-text: #ffffff;
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.10);
+      --shadow-card: 0 6px 22px rgba(17, 24, 39, 0.05);
+      --watermark-color: #1f6f54;
+      --watermark-opacity: 0.055;
+      --nav-bg: rgba(255, 255, 255, 0.92);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f1311;
+      --surface: #171d1a;
+      --surface-subtle: #1f2723;
+      --border: #2a352f;
+      --text-main: #f3f6f4;
+      --text-muted: #9caaa2;
+      --accent: #42b88c;
+      --accent-hover: #359d76;
+      --accent-soft: rgba(66, 184, 140, 0.14);
+      --accent-text: #0b1410;
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.14);
+      --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.28);
+      --watermark-color: #42b88c;
+      --watermark-opacity: 0.05;
+      --nav-bg: rgba(23, 29, 26, 0.92);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      min-height: 100vh;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* =========================================================
+       BACKGROUND WATERMARK ARTISTIK "PB PERMAKA"
+       ========================================================= */
+    .watermark-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      opacity: var(--watermark-opacity);
+      color: var(--watermark-color);
+      background-image:
+        radial-gradient(circle at 12% 18%, currentColor 0, transparent 22%),
+        radial-gradient(circle at 88% 82%, currentColor 0, transparent 24%);
+      background-repeat: no-repeat;
+    }
+
+    .watermark-pattern {
+      position: absolute;
+      inset: -15%;
+      width: 130%;
+      height: 130%;
+      transform: rotate(-18deg);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3.5rem 2rem;
+      align-content: space-around;
+      justify-items: center;
+    }
+
+    .watermark-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.35rem;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    .watermark-text {
+      font-size: clamp(1.85rem, 4.6vw, 3.25rem);
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+
+    .watermark-sub {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+    }
+
+    .watermark-line {
+      width: 34px;
+      height: 1.5px;
+      background-color: currentColor;
+    }
+
+    /* Layer konten utama di atas watermark */
+    .app-shell {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Kartu & Komponen */
+    .surface-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .subtle-box {
+      background-color: var(--surface-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .input-field {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .input-field:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .btn-accent {
+      background-color: var(--accent);
+      color: var(--accent-text);
+      transition: background-color 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn-accent:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-accent:active {
+      transform: scale(0.985);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .btn-danger-soft {
+      background-color: var(--danger-soft);
+      color: var(--danger);
+      transition: opacity 0.2s ease;
+    }
+
+    .btn-danger-soft:hover {
+      opacity: 0.85;
+    }
+
+    /* Navigasi Tab */
+    .tab-nav-btn {
+      color: var(--text-muted);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .tab-nav-btn.active {
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+      animation: fadeSlide 0.22s ease;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Segmented Control */
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background-color: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .segmented button {
+      padding: 7px 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border-radius: 9px;
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+    }
+
+    .segmented button.active {
+      background-color: var(--surface);
+      color: var(--accent);
+      box-shadow: 0 2px 6px rgba(17, 24, 39, 0.06);
+    }
+
+    /* Bottom Navigation Mobile */
+    .bottom-nav {
+      background-color: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+    }
+
+    /* Toast Notification */
+    #toast {
+      position: fixed;
+      left: 50%;
+      bottom: 84px;
+      transform: translateX(-50%) translateY(16px);
+      background-color: #111827;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 60;
+      white-space: nowrap;
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (min-width: 640px) {
+      #toast {
+        bottom: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- LAYER WATERMARK BACKGROUND "PB PERMAKA" -->
+  <div class="watermark-layer" aria-hidden="true">
+    <div id="watermarkGrid" class="watermark-pattern"></div>
+  </div>
+
+  <!-- KONTEN UTAMA -->
+  <div class="app-shell min-h-screen max-w-3xl mx-auto px-4 pt-5 pb-24 sm:pb-12">
+
+    <!-- HEADER & TOGGLE TEMA -->
+    <header class="flex items-center justify-between gap-3 mb-5">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 shadow-sm" style="background-color: var(--accent); color: var(--accent-text);">
+          <!-- Ikon Shuttlecock Minimalis SVG -->
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 18a3 3 0 0 0 3-3H9a3 3 0 0 0 3 3z"></path>
+            <path d="M9 15 6 5l6 2 6-2-3 10"></path>
+            <line x1="12" y1="7" x2="12" y2="15"></line>
+            <line x1="7.5" y1="10" x2="16.5" y2="10"></line>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight leading-tight truncate">
+            PB Permaka
+          </h1>
+          <p class="text-xs font-medium truncate" style="color: var(--text-muted);">
+            Portal Jadwal, Matchmaker, Skor &amp; Patungan Kas
+          </p>
+        </div>
+      </div>
+
+      <button id="themeToggle" type="button" class="surface-card inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold shrink-0" aria-label="Ganti tema Light atau Dark">
+        <span id="themeIcon"></span>
+        <span id="themeLabel" class="hidden sm:inline">Dark Mode</span>
+      </button>
+    </header>
+
+    <!-- NAVIGASI TAB DESKTOP / TABLET -->
+    <nav class="hidden sm:grid grid-cols-3 gap-2 surface-card p-1.5 rounded-2xl mb-5" aria-label="Navigasi Utama">
+      <button type="button" data-tab="jadwal" class="tab-nav-btn active py-2.5 px-3 rounded-xl text-sm font-medium inline-flex items-center justify-center gap-2">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+          <line x1="16" y1="2" x2="16" y2="6"></line>
+          <line x1="8" y1="2" x2="8" y2="6"></line>
+          <line x1="3" y1="10" x2="21" y2="10"></line>
+        </svg>
+        <span>Jadwal &amp; Pemain</span>
+      </button>
+
+      <button type="button" data-tab="matchmaker" class="tab-nav-btn py-2.5 px-3 rounded-xl text-sm font-medium inline-flex items-center justify-center gap-2">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+          <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+          <path d="M4 22h16"></path>
+          <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+          <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+          <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+        </svg>
+        <span>Kompetisi</span>
+      </button>
+
+      <button type="button" data-tab="patungan" class="tab-nav-btn py-2.5 px-3 rounded-xl text-sm font-medium inline-flex items-center justify-center gap-2">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+          <line x1="2" y1="10" x2="22" y2="10"></line>
+        </svg>
+        <span>Patungan &amp; Kas</span>
+      </button>
+    </nav>
+
+    <main>
+      <!-- ========================================================= -->
+      <!-- TAB 1: JADWAL & PEMAIN                                    -->
+      <!-- ========================================================= -->
+      <section id="panel-jadwal" class="tab-panel active space-y-4">
+        <!-- Info Jadwal Main Rutin -->
+        <div class="surface-card rounded-2xl p-4 sm:p-5">
+          <div class="flex items-center justify-between gap-2 mb-3.5">
+            <div>
+              <h2 class="text-sm font-bold flex items-center gap-2">
+                <span aria-hidden="true">📅</span>
+                <span>Jadwal Main Rutin</span>
+              </h2>
+              <p class="text-xs mt-0.5" style="color: var(--text-muted);">
+                Informasi waktu dan lokasi GOR PB Permaka
+              </p>
+            </div>
+            <button id="editScheduleBtn" type="button" class="btn-outline text-xs font-semibold px-3 py-1.5 rounded-lg shrink-0">
+              Edit Jadwal
+            </button>
+          </div>
+
+          <div id="scheduleView" class="subtle-box rounded-xl p-4 space-y-2">
+            <div class="flex items-start gap-2.5">
+              <span class="text-sm mt-0.5" aria-hidden="true">🕒</span>
+              <div>
+                <p class="text-[11px] font-medium" style="color: var(--text-muted);">Hari &amp; Jam</p>
+                <p id="scheduleTimeDisplay" class="text-sm font-semibold">-</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <span class="text-sm mt-0.5" aria-hidden="true">📍</span>
+              <div>
+                <p class="text-[11px] font-medium" style="color: var(--text-muted);">Lokasi GOR</p>
+                <p id="scheduleLocationDisplay" class="text-sm font-semibold">-</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <span class="text-sm mt-0.5" aria-hidden="true">📝</span>
+              <div>
+                <p class="text-[11px] font-medium" style="color: var(--text-muted);">Catatan Klub</p>
+                <p id="scheduleNoteDisplay" class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-muted);">-</p>
+              </div>
+            </div>
+          </div>
+
+          <form id="scheduleEditForm" class="hidden space-y-3 mt-2">
+            <div>
+              <label for="scheduleTimeInput" class="block text-xs font-medium mb-1" style="color: var(--text-muted);">Hari &amp; Jam</label>
+              <input id="scheduleTimeInput" type="text" class="input-field w-full rounded-xl px-3.5 py-2.5 text-sm font-medium" required />
+            </div>
+            <div>
+              <label for="scheduleLocationInput" class="block text-xs font-medium mb-1" style="color: var(--text-muted);">Lokasi GOR</label>
+              <input id="scheduleLocationInput" type="text" class="input-field w-full rounded-xl px-3.5 py-2.5 text-sm font-medium" required />
+            </div>
+            <div>
+              <label for="scheduleNoteInput" class="block text-xs font-medium mb-1" style="color: var(--text-muted);">Catatan Klub</label>
+              <textarea id="scheduleNoteInput" rows="2" class="input-field w-full rounded-xl px-3.5 py-2.5 text-sm font-medium resize-none"></textarea>
+            </div>
+            <div class="flex gap-2 justify-end">
+              <button id="cancelEditScheduleBtn" type="button" class="btn-outline px-4 py-2 rounded-xl text-xs font-semibold">Batal</button>
+              <button type="submit" class="btn-accent px-4 py-2 rounded-xl text-xs font-semibold">Simpan Jadwal</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Daftar Anggota & Kehadiran Hari Ini -->
+        <div class="surface-card rounded-2xl p-4 sm:p-5">
+          <div class="flex items-center justify-between gap-2 mb-3.5">
+            <div>
+              <h2 class="text-sm font-bold flex items-center gap-2">
+                <span aria-hidden="true">👥</span>
+                <span>Daftar Pemain Aktif</span>
+              </h2>
+              <p class="text-xs mt-0.5" style="color: var(--text-muted);">
+                Ceklis <strong>Hadir Hari Ini</strong> untuk otomatis masuk ke Kompetisi &amp; Patungan
+              </p>
+            </div>
+            <span id="presentCountBadge" class="text-xs font-bold px-2.5 py-1 rounded-full shrink-0" style="background-color: var(--accent-soft); color: var(--accent);">
+              0 Hadir
+            </span>
+          </div>
+
+          <form id="addPlayerForm" class="flex gap-2 mb-4">
+            <input id="newPlayerName" type="text" placeholder="Tambah nama pemain baru..." class="input-field flex-1 rounded-xl px-3.5 py-2.5 text-sm font-medium" maxlength="32" />
+            <button type="submit" class="btn-accent px-4 py-2.5 rounded-xl text-sm font-semibold shrink-0">
+              + Tambah
+            </button>
+          </form>
+
+          <div id="playersList" class="space-y-2"></div>
+
+          <div id="emptyPlayersState" class="hidden subtle-box rounded-xl p-5 text-center text-xs" style="color: var(--text-muted);">
+            Belum ada pemain terdaftar. Tambahkan nama anggota PB Permaka di atas.
+          </div>
+        </div>
+
+        <!-- Sinkronisasi Cloud (Google Sheets) -->
+        <div class="surface-card rounded-2xl p-4 sm:p-5" style="border-color: var(--accent);">
+          <div class="flex items-center justify-between gap-2 mb-2.5">
+            <div>
+              <h2 class="text-sm font-bold flex items-center gap-2">
+                <span aria-hidden="true">☁️</span>
+                <span>Sinkronisasi Cloud (Google Sheets)</span>
+              </h2>
+              <p class="text-xs mt-0.5" style="color: var(--text-muted);">
+                Hubungkan ke Google Apps Script agar data pemain, jadwal, kas &amp; rekap bisa dipakai bersama dari HP lain
+              </p>
+            </div>
+            <span id="cloudStatusBadge" class="text-[11px] font-bold px-2.5 py-1 rounded-full shrink-0" style="background-color: var(--surface-subtle); color: var(--text-muted);">
+              Lokal
+            </span>
+          </div>
+
+          <div class="space-y-2.5">
+            <input id="cloudScriptUrl" type="url" placeholder="Tempel URL Web App Google Apps Script di sini (https://script.google.com/...)" class="input-field w-full rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-medium" />
+            <div class="grid grid-cols-2 gap-2">
+              <button id="cloudPullBtn" type="button" class="btn-outline py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold">
+                ⬇ Tarik dari Cloud
+              </button>
+              <button id="cloudPushBtn" type="button" class="btn-accent py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold">
+                ⬆ Simpan ke Cloud
+              </button>
+            </div>
+            <p id="cloudLastSyncText" class="text-[11px]" style="color: var(--text-muted);">
+              Belum terhubung ke Google Sheets. Data saat ini tersimpan di HP ini.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- TAB 2: KOMPETISI BADMINTON                                -->
+      <!-- ========================================================= -->
+      <section id="panel-matchmaker" class="tab-panel space-y-4">
+
+        <!-- Biaya Masuk & Hadiah Kompetisi -->
+        <div class="surface-card rounded-2xl p-4 sm:p-5" style="border-color: var(--accent);">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div>
+              <h2 class="text-sm font-bold flex items-center gap-2">
+                <span aria-hidden="true">🏆</span>
+                <span>Kompetisi Badminton — Biaya &amp; Hadiah</span>
+              </h2>
+              <p class="text-xs mt-0.5" style="color: var(--text-muted);">
+                Atur biaya pendaftaran per tim untuk hitung hadiah juara otomatis
+              </p>
+            </div>
+            <span id="compTotalPoolBadge" class="text-xs font-extrabold px-2.5 py-1 rounded-full shrink-0" style="background-color: var(--accent-soft); color: var(--accent);">
+              Total Rp0
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3.5">
+            <div>
+              <label for="compEntryFee" class="block text-xs font-medium mb-1" style="color: var(--text-muted);">Biaya Masuk / Tim (Rp)</label>
+              <input id="compEntryFee" type="number" inputmode="numeric" min="0" step="5000" value="20000" class="input-field w-full rounded-xl px-3.5 py-2.5 text-sm font-bold" />
+            </div>
+            <div>
+              <label for="compTeamCountInput" class="block text-xs font-medium mb-1" style="color: var(--text-muted);">Jumlah Tim Peserta</label>
+              <input id="compTeamCountInput" type="number" inputmode="numeric" min="2" step="1" value="4" class="input-field w-full rounded-xl px-3.5 py-2.5 text-sm font-bold" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3.5">
+            <div>
+              <label for="compWinnerMode" class="block text-xs font-medium mb-1" style="color: var(--text-muted);">Pilihan Pemenang / Juara</label>
+              <select id="compWinnerMode" class="input-field w-full rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-bold">
+                <option value="1">Juara 1 Saja (100%)</option>
+                <option value="2">Juara 1 &amp; 2 (70% / 30%)</option>
+                <option value="3" selected>Juara 1, 2 &amp; 3 (60% / 30% / 10%)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-medium mb-1" style="color: var(--text-muted);">Jenis Hadiah</label>
+              <div class="segmented" role="group" aria-label="Pilih Jenis Hadiah">
+                <button id="prizeTypeMoneyBtn" type="button" class="active">💵 Uang</button>
+                <button id="prizeTypeFoodBtn" type="button">🍜 Makanan</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="foodPrizeInputWrap" class="hidden mb-3.5">
+            <label for="compFoodPrizeText" class="block text-xs font-medium mb-1" style="color: var(--text-muted);">Keterangan Hadiah Makanan / Traktiran</label>
+            <input id="compFoodPrizeText" type="text" placeholder="Contoh: Traktir Bakso / Kopi / Paket Makan" value="Traktir Makan Bareng" class="input-field w-full rounded-xl px-3.5 py-2.5 text-sm font-semibold" />
+          </div>
+
+          <div id="prizeCardsGrid" class="grid grid-cols-3 gap-2 text-center">
+            <div id="prizeCard1" class="subtle-box rounded-xl p-2.5" style="border-color: var(--accent);">
+              <p id="prize1Label" class="text-[10px] font-bold uppercase" style="color: var(--accent);">🥇 Juara 1 (60%)</p>
+              <p id="prize1st" class="text-xs sm:text-sm font-extrabold mt-0.5">Rp48.000</p>
+            </div>
+            <div id="prizeCard2" class="subtle-box rounded-xl p-2.5">
+              <p id="prize2Label" class="text-[10px] font-bold uppercase" style="color: var(--text-muted);">🥈 Juara 2 (30%)</p>
+              <p id="prize2nd" class="text-xs sm:text-sm font-extrabold mt-0.5">Rp24.000</p>
+            </div>
+            <div id="prizeCard3" class="subtle-box rounded-xl p-2.5">
+              <p id="prize3Label" class="text-[10px] font-bold uppercase" style="color: var(--text-muted);">🥉 Juara 3 (10%)</p>
+              <p id="prize3rd" class="text-xs sm:text-sm font-extrabold mt-0.5">Rp8.000</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Matchmaker / Peserta Kompetisi (2 vs 2) -->
+        <div class="surface-card rounded-2xl p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h2 class="text-sm font-bold flex items-center gap-2">
+                <span aria-hidden="true">🎲</span>
+                <span>Matchmaker Pertandingan (2 vs 2)</span>
+              </h2>
+              <p class="text-xs mt-0.5" style="color: var(--text-muted);">
+                Atur pasangan dari <strong id="matchPresentCount">0</strong> pemain yang hadir hari ini
+              </p>
+            </div>
+            <button id="shuffleMatchBtn" type="button" class="btn-accent px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5">
+              <span>🔀</span>
+              <span>Acak &amp; Buat Bagan</span>
+            </button>
+          </div>
+
+          <div id="scheduleView" class="subtle-box rounded-xl p-4 space-y-2">
+            <div class="flex items-start gap-2.5">
+              <span class="text-sm mt-0.5" aria-hidden="true">🕒</span>
+              <div>
+                <p class="text-[11px] font-medium" style="color: var(--text-muted);">Hari &amp; Jam</p>
+                <p id="scheduleTimeDisplay" class="text-sm font-semibold">-</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <span class="text-sm mt-0.5" aria-hidden="true">📍</span>
+              <div>
+                <p class="text-[11px] font-medium" style="color: var(--text-muted);">Lokasi GOR</p>
+                <p id="scheduleLocationDisplay" class="text-sm font-semibold">-</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <span class="text-sm mt-0.5" aria-hidden="true">📝</span>
+              <div>
+                <p class="text-[11px] font-medium" style="color: var(--text-muted);">Catatan Klub</p>
+                <p id="scheduleNoteDisplay" class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-muted);">-</p>
+              </div>
+            </div>
+          </div>
+
+          <form id="scheduleEditForm" class="hidden space-y-3 mt-2">
+            <div>
+              <label for="scheduleTimeInput" class="block text-xs font-medium mb-1" style="color: var(--text-muted);">Hari &amp; Jam</label>
+              <input id="scheduleTimeInput" type="text" class="input-field w-full rounded-xl px-3.5 py-2.5 text-sm font-medium" required />
+            </div>
+            <div>
+              <label for="scheduleLocationInput" class="block text-xs font-medium mb-1" style="color: var(--text-muted);">Lokasi GOR</label>
+              <input id="scheduleLocationInput" type="text" class="input-field w-full rounded-xl px-3.5 py-2.5 text-sm font-medium" required />
+            </div>
+            <div>
+              <label for="scheduleNoteInput" class="block text-xs font-medium mb-1" style="color: var(--text-muted);">Catatan Klub</label>
+              <textarea id="scheduleNoteInput" rows="2" class="input-field w-full rounded-xl px-3.5 py-2.5 text-sm font-medium resize-none"></textarea>
+            </div>
+            <div class="flex gap-2 justify-end">
+              <button id="cancelEditScheduleBtn" type="button" class="btn-outline px-4 py-2 rounded-xl text-xs font-semibold">Batal</button>
+              <button type="submit" class="btn-accent px-4 py-2 rounded-xl text-xs font-semibold">Simpan Jadwal</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Daftar Anggota & Kehadiran Hari Ini -->
+        <div class="surface-card rounded-2xl p-4 sm:p-5">
+          <div class="flex items-center justify-between gap-2 mb-3.5">
+            <div>
+              <h2 class="text-sm font-bold flex items-center gap-2">
+                <span aria-hidden="true">👥</span>
+                <span>Daftar Pemain Aktif</span>
+              </h2>
+              <p class="text-xs mt-0.5" style="color: var(--text-muted);">
+                Ceklis <strong>Hadir Hari Ini</strong> untuk otomatis masuk ke Matchmaker &amp; Patungan
+              </p>
+            </div>
+            <span id="presentCountBadge" class="text-xs font-bold px-2.5 py-1 rounded-full shrink-0" style="background-color: var(--accent-soft); color: var(--accent);">
+              0 Hadir
+            </span>
+          </div>
+
+          <form id="addPlayerForm" class="flex gap-2 mb-4">
+            <input id="newPlayerName" type="text" placeholder="Tambah nama pemain baru..." class="input-field flex-1 rounded-xl px-3.5 py-2.5 text-sm font-medium" maxlength="32" />
+            <button type="submit" class="btn-accent px-4 py-2.5 rounded-xl text-sm font-semibold shrink-0">
+              + Tambah
+            </button>
+          </form>
+
+          <div id="playersList" class="space-y-2"></div>
+
+          <div id="emptyPlayersState" class="hidden subtle-box rounded-xl p-5 text-center text-xs" style="color: var(--text-muted);">
+            Belum ada pemain terdaftar. Tambahkan nama anggota PB Permaka di atas.
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- TAB 2: MATCHMAKER & SKOR                                  -->
+      <!-- ========================================================= -->
+      <section id="panel-matchmaker" class="tab-panel space-y-4">
+
+        <!-- Random Double Matchmaker -->
+        <div class="surface-card rounded-2xl p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h2 class="text-sm font-bold flex items-center gap-2">
+                <span aria-hidden="true">🎲</span>
+                <span>Matchmaker Pertandingan (2 vs 2)</span>
+              </h2>
+              <p class="text-xs mt-0.5" style="color: var(--text-muted);">
+                Atur pasangan dari <strong id="matchPresentCount">0</strong> pemain yang hadir hari ini
+              </p>
+            </div>
+            <button id="shuffleMatchBtn" type="button" class="btn-accent px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5">
+              <span>🔀</span>
+              <span>Acak Pasangan</span>
+            </button>
+          </div>
+
+          <!-- Pilihan Mode: Acak Otomatis vs Pilih Sendiri -->
+          <div class="segmented mb-3" role="group" aria-label="Pilih Mode Matchmaker">
+            <button id="matchModeAutoBtn" type="button" class="active">🎲 Acak Otomatis</button>
+            <button id="matchModeManualBtn" type="button">✋ Pilih Sendiri</button>
+          </div>
+
+          <!-- Panel Pilih Pemain Manual -->
+          <div id="manualMatchPanel" class="hidden subtle-box rounded-xl p-3.5 mb-3 space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="space-y-1.5">
+                <p class="text-[11px] font-extrabold uppercase tracking-wide" style="color: var(--accent);">Tim 1</p>
+                <select id="manualT1P1" class="input-field w-full rounded-xl px-3 py-2 text-xs sm:text-sm font-medium"></select>
+                <select id="manualT1P2" class="input-field w-full rounded-xl px-3 py-2 text-xs sm:text-sm font-medium"></select>
+              </div>
+              <div class="space-y-1.5">
+                <p class="text-[11px] font-extrabold uppercase tracking-wide" style="color: var(--accent);">Tim 2</p>
+                <select id="manualT2P1" class="input-field w-full rounded-xl px-3 py-2 text-xs sm:text-sm font-medium"></select>
+                <select id="manualT2P2" class="input-field w-full rounded-xl px-3 py-2 text-xs sm:text-sm font-medium"></select>
+              </div>
+            </div>
+            <button id="createManualMatchBtn" type="button" class="btn-accent w-full py-2 px-4 rounded-xl text-xs sm:text-sm font-bold">
+              ✓ Buat Pertandingan Manual
+            </button>
+          </div>
+
+          <div id="matchResults" class="space-y-2.5"></div>
+
+          <div id="matchEmptyState" class="subtle-box rounded-xl p-5 text-center text-xs" style="color: var(--text-muted);">
+            Minimal <strong>4 pemain hadir</strong> untuk membuat pertandingan &amp; bagan kompetisi ganda. Pilih <strong>Acak &amp; Buat Bagan</strong> atau <strong>Pilih Sendiri</strong> untuk memulai.
+          </div>
+        </div>
+
+        <!-- Bagan Sistem Gugur (Knockout Bracket ala Turnamen) -->
+        <div id="bracketCard" class="surface-card rounded-2xl p-4 sm:p-5">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div>
+              <h2 class="text-sm font-bold flex items-center gap-2">
+                <span aria-hidden="true">🗂️</span>
+                <span>Bagan Sistem Gugur (Otomatis)</span>
+              </h2>
+              <p class="text-xs mt-0.5" style="color: var(--text-muted);">
+                Klik tombol <strong>Menang</strong> pada tim di bagan untuk melaju otomatis ke babak berikutnya
+              </p>
+            </div>
+            <button id="resetBracketBtn" type="button" class="btn-outline text-[11px] font-semibold px-2.5 py-1.5 rounded-lg shrink-0">
+              Reset Bagan
+            </button>
+          </div>
+
+          <div id="bracketContainer" class="overflow-x-auto pb-2">
+            <div class="subtle-box rounded-xl p-5 text-center text-xs" style="color: var(--text-muted);">
+              Klik <strong>Acak &amp; Buat Bagan</strong> atau buat pertandingan manual di atas untuk menampilkan bagan sistem gugur.
+            </div>
+          </div>
+        </div>
+
+        <!-- Papan Skor Cepat -->
+        <div class="surface-card rounded-2xl p-4 sm:p-5">
+          <div class="flex items-center justify-between gap-2 mb-3.5">
+            <div>
+              <h2 class="text-sm font-bold flex items-center gap-2">
+                <span aria-hidden="true">🏸</span>
+                <span>Papan Skor Cepat</span>
+              </h2>
+              <p class="text-xs mt-0.5" style="color: var(--text-muted);">Set aktif: <strong id="activeSetLabel">Set 1</strong></p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button id="nextSetBtn" type="button" class="btn-outline text-xs font-semibold px-2.5 py-1.5 rounded-lg">Ganti Set</button>
+              <button id="resetScoreBtn" type="button" class="btn-danger-soft text-xs font-semibold px-2.5 py-1.5 rounded-lg">Reset</button>
+            </div>
+          </div>
+
+          <!-- Pilih Match untuk Skor (jika ada) -->
+          <div id="scoreMatchSelectorWrap" class="hidden mb-3">
+            <label for="scoreMatchSelect" class="block text-[11px] font-medium mb-1" style="color: var(--text-muted);">Pilih Pertandingan</label>
+            <select id="scoreMatchSelect" class="input-field w-full rounded-xl px-3 py-2 text-xs sm:text-sm font-medium"></select>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 mb-4">
+            <!-- Tim A -->
+            <div class="subtle-box rounded-2xl p-3.5 text-center flex flex-col justify-between">
+              <p id="teamALabel" class="text-xs font-bold truncate mb-1" style="color: var(--accent);">Tim A</p>
+              <input id="scoreADisplay" type="number" inputmode="numeric" min="0" value="0" aria-label="Skor Tim A" class="w-full text-center text-4xl sm:text-5xl font-extrabold tabular-nums my-2 bg-transparent border border-transparent hover:border-[var(--border)] focus:border-[var(--accent)] focus:outline-none rounded-xl transition-colors" />
+              <div class="flex items-center justify-center gap-2 mt-1">
+                <button id="scoreAMinus" type="button" class="btn-outline w-10 h-10 rounded-xl text-lg font-bold">−</button>
+                <button id="scoreAPlus" type="button" class="btn-accent flex-1 h-10 rounded-xl text-base font-bold">+1</button>
+              </div>
+              <button id="winABtn" type="button" class="btn-outline w-full mt-2.5 py-1.5 rounded-xl text-xs font-semibold">
+                🏆 Tim A Menang
+              </button>
+            </div>
+
+            <!-- Tim B -->
+            <div class="subtle-box rounded-2xl p-3.5 text-center flex flex-col justify-between">
+              <p id="teamBLabel" class="text-xs font-bold truncate mb-1" style="color: var(--accent);">Tim B</p>
+              <input id="scoreBDisplay" type="number" inputmode="numeric" min="0" value="0" aria-label="Skor Tim B" class="w-full text-center text-4xl sm:text-5xl font-extrabold tabular-nums my-2 bg-transparent border border-transparent hover:border-[var(--border)] focus:border-[var(--accent)] focus:outline-none rounded-xl transition-colors" />
+              <div class="flex items-center justify-center gap-2 mt-1">
+                <button id="scoreBMinus" type="button" class="btn-outline w-10 h-10 rounded-xl text-lg font-bold">−</button>
+                <button id="scoreBPlus" type="button" class="btn-accent flex-1 h-10 rounded-xl text-base font-bold">+1</button>
+              </div>
+              <button id="winBBtn" type="button" class="btn-outline w-full mt-2.5 py-1.5 rounded-xl text-xs font-semibold">
+                🏆 Tim B Menang
+              </button>
+            </div>
+          </div>
+
+          <p class="text-[11px] text-center" style="color: var(--text-muted);">
+            Klik <strong>Tim Menang</strong> untuk otomatis mencatat hasil ke Klasemen Santai PB Permaka.
+          </p>
+        </div>
+
+        <!-- Klasemen Santai PB Permaka -->
+        <div class="surface-card rounded-2xl p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h2 class="text-sm font-bold flex items-center gap-2">
+              <span aria-hidden="true">🏆</span>
+              <span>Klasemen PB Permaka</span>
+            </h2>
+            <button id="resetStandingsBtn" type="button" class="btn-outline text-[11px] font-semibold px-2.5 py-1.5 rounded-lg">
+              Reset Klasemen
+            </button>
+          </div>
+
+          <!-- Pilihan Sistem Klasemen -->
+          <div class="segmented mb-3" role="group" aria-label="Pilih Sistem Klasemen">
+            <button id="modeRoundRobinBtn" type="button" class="active">🔄 Bertemu Semua</button>
+            <button id="modeKnockoutBtn" type="button">⚔️ Sistem Gugur</button>
+          </div>
+
+          <p id="modeDescription" class="text-[11px] mb-3" style="color: var(--text-muted);">
+            <strong>Mode Bertemu Semua:</strong> Semua pemain tetap aktif. Poin klasemen ditambah sesuai <strong>skor aktual</strong> (contoh: Tim 1 skor 30, Tim 2 skor 25 → Tim 1 +30 poin, Tim 2 +25 poin).
+          </p>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr style="border-bottom: 1px solid var(--border); color: var(--text-muted);">
+                  <th class="py-2 pr-2 font-semibold">#</th>
+                  <th class="py-2 px-2 font-semibold">Pemain</th>
+                  <th class="py-2 px-2 text-center font-semibold">Main</th>
+                  <th class="py-2 px-2 text-center font-semibold">Menang</th>
+                  <th id="statusColHeader" class="hidden py-2 px-2 text-center font-semibold">Status</th>
+                  <th class="py-2 pl-2 text-right font-semibold">Poin</th>
+                </tr>
+              </thead>
+              <tbody id="standingsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- TAB 3: PATUNGAN & KAS                                     -->
+      <!-- ========================================================= -->
+      <section id="panel-patungan" class="tab-panel space-y-4">
+
+        <!-- Tanggal Main -->
+        <div class="surface-card rounded-2xl p-4 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="text-lg" aria-hidden="true">📅</span>
+            <div class="min-w-0">
+              <label for="playDate" class="block text-xs font-medium" style="color: var(--text-muted);">Tanggal Main</label>
+              <p id="formattedDateLabel" class="text-sm font-bold truncate">-</p>
+            </div>
+          </div>
+          <input id="playDate" type="date" class="input-field rounded-xl px-3 py-2 text-sm font-medium w-[150px] sm:w-[164px] shrink-0" />
+        </div>
+
+        <!-- Kalkulator Patungan per Kok + Kas -->
+        <div class="surface-card rounded-2xl p-4 sm:p-5">
+          <div class="flex items-center justify-between mb-3.5">
+            <h2 class="text-sm font-bold flex items-center gap-2">
+              <span aria-hidden="true">🪶</span>
+              <span>Kalkulator Patungan per Kok</span>
+            </h2>
+            <span id="kokSubtotalBadge" class="text-xs font-bold px-2.5 py-1 rounded-full" style="background-color: var(--accent-soft); color: var(--accent);">
+              Modal Rp16.000
+            </span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 mb-3.5">
+            <div>
+              <label for="kokPrice" class="block text-xs font-medium mb-1.5" style="color: var(--text-muted);">Harga 1 Kok (Rp)</label>
+              <input id="kokPrice" type="number" inputmode="numeric" min="0" step="500" value="16000" class="input-field w-full rounded-xl px-3.5 py-2.5 text-sm font-semibold" />
+            </div>
+            <div>
+              <label for="kokQty" class="block text-xs font-medium mb-1.5" style="color: var(--text-muted);">Jumlah Kok Terpakai</label>
+              <input id="kokQty" type="number" inputmode="numeric" min="0" step="1" value="1" class="input-field w-full rounded-xl px-3.5 py-2.5 text-sm font-semibold" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label for="playerCount" class="text-xs font-medium" style="color: var(--text-muted);">Jumlah Pemain</label>
+                <button id="syncFromPresentBtn" type="button" class="text-[11px] font-bold" style="color: var(--accent);">
+                  Sinkron hadir
+                </button>
+              </div>
+              <div class="flex items-center gap-2">
+                <button id="playerMinus" type="button" class="btn-outline w-11 h-11 rounded-xl text-lg font-bold flex items-center justify-center shrink-0">−</button>
+                <input id="playerCount" type="number" inputmode="numeric" min="1" step="1" value="4" class="input-field w-full h-11 rounded-xl px-3 text-center text-base font-extrabold" />
+                <button id="playerPlus" type="button" class="btn-outline w-11 h-11 rounded-xl text-lg font-bold flex items-center justify-center shrink-0">+</button>
+              </div>
+            </div>
+
+            <div>
+              <label for="kasPerPerson" class="block text-xs font-medium mb-1.5" style="color: var(--text-muted);">Tambahan Uang Kas / Pemain (Rp)</label>
+              <input id="kasPerPerson" type="number" inputmode="numeric" min="0" step="500" value="1000" class="input-field w-full h-11 rounded-xl px-3.5 text-sm font-semibold" />
+            </div>
+          </div>
+
+          <div class="mt-3.5 pt-3.5" style="border-top: 1px dashed var(--border);">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <label for="quickPatunganPlayerInput" class="text-xs font-bold" style="color: var(--text-main);">
+                👥 Pemain yang Ikut Main
+              </label>
+              <span class="text-[11px] font-medium" style="color: var(--text-muted);">
+                Klik nama untuk aktif/nonaktif
+              </span>
+            </div>
+
+            <div class="flex gap-2 mb-2.5">
+              <input id="quickPatunganPlayerInput" type="text" placeholder="+ Tambah nama pemain yang main..." class="input-field flex-1 rounded-xl px-3.5 py-2 text-xs sm:text-sm font-medium" maxlength="32" />
+              <button id="quickPatunganAddBtn" type="button" class="btn-accent px-3.5 py-2 rounded-xl text-xs font-bold shrink-0">
+                + Tambah
+              </button>
+            </div>
+
+            <div id="patunganPlayerChips" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <div class="mt-3.5 pt-3.5" style="border-top: 1px dashed var(--border);">
+            <label for="paymentInfo" class="block text-xs font-medium mb-1.5" style="color: var(--text-muted);">Info Rekening / E-Wallet / QRIS (opsional)</label>
+            <input id="paymentInfo" type="text" placeholder="Contoh: DANA / BCA / QRIS: 0812xxxx a.n. Sopian" class="input-field w-full rounded-xl px-3.5 py-2.5 text-sm font-medium" />
+          </div>
+        </div>
+
+        <!-- Ringkasan Hasil Perhitungan Otomatis -->
+        <div class="surface-card rounded-2xl p-5" style="border-color: var(--accent);">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-sm font-bold flex items-center gap-2">
+              <span aria-hidden="true">💰</span>
+              <span>Hasil Perhitungan Otomatis</span>
+            </h2>
+            <span id="summaryPlayersBadge" class="text-xs font-semibold" style="color: var(--text-muted);">4 pemain</span>
+          </div>
+
+          <div class="space-y-2 text-sm mb-4">
+            <div class="flex justify-between">
+              <span style="color: var(--text-muted);">Total Modal Kok (<span id="sumKokQtyText">1</span> kok)</span>
+              <span id="sumKok" class="font-semibold">Rp16.000</span>
+            </div>
+            <div class="flex justify-between">
+              <span style="color: var(--text-muted);">Modal per Orang</span>
+              <span id="modalPerPerson" class="font-bold">Rp4.000</span>
+            </div>
+            <div class="flex justify-between">
+              <span style="color: var(--text-muted);">Tambahan Uang Kas / Orang</span>
+              <span id="kasPerPersonText" class="font-bold" style="color: var(--accent);">+Rp1.000</span>
+            </div>
+          </div>
+
+          <div class="rounded-xl p-4 text-center mb-3.5" style="background-color: var(--accent-soft);">
+            <p class="text-[11px] font-bold uppercase tracking-wider mb-1" style="color: var(--accent);">Bayar per Orang (Modal + Kas)</p>
+            <p id="perPersonAmount" class="text-3xl sm:text-4xl font-extrabold tracking-tight" style="color: var(--text-main);">Rp5.000</p>
+            <p id="roundingNote" class="text-xs mt-1 font-medium" style="color: var(--text-muted);">Modal Rp4.000 + Kas Rp1.000</p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5 text-center mb-3.5">
+            <div class="subtle-box rounded-xl p-3">
+              <p class="text-[11px] font-medium mb-0.5" style="color: var(--text-muted);">Total Terkumpul</p>
+              <p id="sumTotalCollected" class="text-base sm:text-lg font-extrabold">Rp20.000</p>
+            </div>
+            <div class="subtle-box rounded-xl p-3" style="border-color: var(--accent);">
+              <p class="text-[11px] font-semibold mb-0.5" style="color: var(--accent);">Uang Kas Masuk</p>
+              <p id="sumKasMasuk" class="text-base sm:text-lg font-extrabold" style="color: var(--accent);">+Rp4.000</p>
+            </div>
+          </div>
+
+          <button id="addSessionKasBtn" type="button" class="btn-accent w-full py-2.5 px-4 rounded-xl text-sm font-bold inline-flex items-center justify-center gap-2">
+            <span>+ Masukkan ke Saldo Kas</span>
+            <span id="addSessionKasAmount" class="text-xs opacity-90">(+Rp4.000)</span>
+          </button>
+
+          <button id="addGameToRecapBtn" type="button" class="btn-outline w-full mt-2.5 py-2.5 px-4 rounded-xl text-sm font-bold inline-flex items-center justify-center gap-2" style="border-color: var(--accent); color: var(--accent);">
+            <span>+ Tambah Game Ini ke Rekap</span>
+          </button>
+        </div>
+
+        <!-- Daftar Game & Rekap Total per Pemain (Multi-Game) -->
+        <div class="surface-card rounded-2xl p-4 sm:p-5">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div>
+              <h2 class="text-sm font-bold flex items-center gap-2">
+                <span aria-hidden="true">📋</span>
+                <span>Daftar Game &amp; Rekap Total per Pemain</span>
+              </h2>
+              <p class="text-xs mt-0.5" style="color: var(--text-muted);">
+                Rekap beberapa game sekaligus dalam satu sesi main
+              </p>
+            </div>
+            <button id="resetAllGamesBtn" type="button" class="btn-danger-soft text-[11px] font-semibold px-2.5 py-1.5 rounded-lg shrink-0">
+              Reset Semua Game
+            </button>
+          </div>
+
+          <!-- Riwayat Game Hari Ini -->
+          <div class="mb-4">
+            <div class="flex items-center justify-between mb-2">
+              <p class="text-xs font-bold" style="color: var(--text-muted);">Riwayat Game Hari Ini</p>
+              <span id="gamesCountBadge" class="text-[11px] font-bold px-2 py-0.5 rounded-full" style="background-color: var(--accent-soft); color: var(--accent);">0 Game</span>
+            </div>
+            <div id="gamesHistoryList" class="space-y-2 max-h-60 overflow-y-auto pr-0.5"></div>
+            <div id="emptyGamesState" class="subtle-box rounded-xl p-4 text-center text-xs" style="color: var(--text-muted);">
+              Belum ada game yang ditambahkan ke rekap. Klik <strong>+ Tambah Game Ini ke Rekap</strong> di atas setelah selesai 1 game.
+            </div>
+          </div>
+
+          <!-- Total Tagihan per Pemain -->
+          <div class="pt-3.5 mb-4" style="border-top: 1px dashed var(--border);">
+            <div class="flex items-center justify-between mb-2">
+              <p class="text-xs font-bold" style="color: var(--text-muted);">Total Tagihan per Pemain</p>
+              <button id="resetPaidStatusBtn" type="button" class="btn-outline text-[11px] font-semibold px-2.5 py-1 rounded-lg">
+                Reset Lunas
+              </button>
+            </div>
+            <div id="recapPerPlayerList" class="space-y-2 max-h-72 overflow-y-auto pr-0.5"></div>
+            <div id="emptyRecapPlayers" class="subtle-box rounded-xl p-4 text-center text-xs" style="color: var(--text-muted);">
+              Total tagihan per pemain akan muncul otomatis setelah ada game yang disimpan.
+            </div>
+          </div>
+
+          <!-- Total Keseluruhan Semua Game -->
+          <div class="grid grid-cols-2 gap-2.5 text-center mb-3.5">
+            <div class="subtle-box rounded-xl p-3">
+              <p class="text-[11px] font-medium mb-0.5" style="color: var(--text-muted);">Total Terkumpul</p>
+              <p id="recapTotalCollected" class="text-base sm:text-lg font-extrabold">Rp0</p>
+            </div>
+            <div class="subtle-box rounded-xl p-3" style="border-color: var(--accent);">
+              <p class="text-[11px] font-semibold mb-0.5" style="color: var(--accent);">Total Kas Masuk</p>
+              <p id="recapTotalKas" class="text-base sm:text-lg font-extrabold" style="color: var(--accent);">+Rp0</p>
+            </div>
+          </div>
+
+          <button id="addAllGamesKasBtn" type="button" class="btn-accent w-full py-2.5 px-4 rounded-xl text-sm font-bold inline-flex items-center justify-center gap-2">
+            <span>+ Masukkan Total Kas ke Saldo Klub</span>
+            <span id="addAllGamesKasAmount" class="text-xs opacity-90">(+Rp0)</span>
+          </button>
+        </div>
+
+        <!-- Dompet / Saldo Uang Kas PB Permaka -->
+        <div class="surface-card rounded-2xl p-4 sm:p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-sm font-bold flex items-center gap-2">
+              <span aria-hidden="true">🏦</span>
+              <span>Dompet Uang Kas PB Permaka</span>
+            </h2>
+            <span id="kasCountBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full" style="background-color: var(--accent-soft); color: var(--accent);">
+              0 Transaksi
+            </span>
+          </div>
+
+          <div class="subtle-box rounded-2xl p-4 text-center mb-4">
+            <p class="text-[11px] font-bold uppercase tracking-wider mb-1" style="color: var(--text-muted);">Total Saldo Kas Saat Ini</p>
+            <p id="totalKasBalance" class="text-3xl font-extrabold tracking-tight tabular-nums" style="color: var(--accent);">Rp0</p>
+          </div>
+
+          <form id="manualKasForm" class="subtle-box rounded-xl p-3.5 mb-4 space-y-2.5">
+            <p class="text-xs font-bold">Tambah Pemasukan / Pengeluaran Manual</p>
+            <div class="segmented" role="group" aria-label="Jenis transaksi kas">
+              <button id="kasTypeIn" type="button" class="active">+ Pemasukan</button>
+              <button id="kasTypeOut" type="button">− Pengeluaran</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <input id="manualKasAmount" type="number" inputmode="numeric" min="0" step="500" placeholder="Nominal (Rp)" class="input-field rounded-xl px-3 py-2 text-sm font-medium" required />
+              <input id="manualKasNote" type="text" placeholder="Keterangan (cth: Beli 1 slop kok)" class="input-field sm:col-span-2 rounded-xl px-3 py-2 text-sm font-medium" required />
+            </div>
+            <button type="submit" class="btn-outline w-full py-2 rounded-xl text-xs font-bold">
+              Simpan Transaksi Kas
+            </button>
+          </form>
+
+          <div>
+            <p class="text-xs font-bold mb-2" style="color: var(--text-muted);">Riwayat Transaksi Kas</p>
+            <div id="kasHistoryList" class="space-y-2 max-h-60 overflow-y-auto pr-0.5"></div>
+            <div id="emptyKasHistory" class="subtle-box rounded-xl p-4 text-center text-xs" style="color: var(--text-muted);">
+              Belum ada riwayat transaksi kas. Klik <strong>+ Masukkan ke Saldo Kas</strong> atau catat manual di atas.
+            </div>
+          </div>
+        </div>
+
+        <!-- Checklist Status Pembayaran Pemain -->
+        <div class="surface-card rounded-2xl p-4 sm:p-5">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h2 class="text-sm font-bold flex items-center gap-2">
+                <span aria-hidden="true">✅</span>
+                <span>Rincian Siapa Bayar Berapa</span>
+              </h2>
+              <p class="text-xs mt-0.5" style="color: var(--text-muted);">
+                <span id="paidCountText">0</span> dari <span id="presentListCountText">0</span> lunas
+              </p>
+            </div>
+            <button id="resetPaidStatusBtn" type="button" class="btn-outline text-[11px] font-semibold px-2.5 py-1.5 rounded-lg">
+              Reset Lunas
+            </button>
+          </div>
+
+          <div id="paymentChecklist" class="space-y-2 max-h-72 overflow-y-auto pr-0.5"></div>
+          <div id="emptyPaymentList" class="hidden subtle-box rounded-xl p-4 text-center text-xs" style="color: var(--text-muted);">
+            Belum ada pemain aktif. Tambah atau aktifkan nama pemain di kartu <strong>Kalkulator Patungan per Kok</strong>.
+          </div>
+        </div>
+
+        <!-- Pratinjau & Copy Teks WhatsApp -->
+        <div class="surface-card rounded-2xl p-4 sm:p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-sm font-bold flex items-center gap-2">
+              <span aria-hidden="true">💬</span>
+              <span>Pratinjau Pesan WhatsApp</span>
+            </h2>
+            <span class="text-xs font-medium" style="color: var(--text-muted);">Siap kirim</span>
+          </div>
+
+          <pre id="waPreview" class="subtle-box rounded-xl p-3.5 text-xs sm:text-[13px] leading-relaxed whitespace-pre-wrap break-words font-sans mb-4 select-all" style="color: var(--text-main);"></pre>
+
+          <button id="copyWaBtn" type="button" class="btn-accent w-full py-3 px-4 rounded-xl text-sm font-bold inline-flex items-center justify-center gap-2">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span>Copy Teks WhatsApp</span>
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- BOTTOM NAVIGATION (MOBILE) -->
+  <nav class="bottom-nav sm:hidden fixed bottom-0 left-0 right-0 z-40 px-2 py-2" aria-label="Navigasi Mobile">
+    <div class="grid grid-cols-3 gap-1 max-w-md mx-auto">
+      <button type="button" data-tab="jadwal" class="tab-nav-btn active flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-[11px] font-medium">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+          <line x1="16" y1="2" x2="16" y2="6"></line>
+          <line x1="8" y1="2" x2="8" y2="6"></line>
+          <line x1="3" y1="10" x2="21" y2="10"></line>
+        </svg>
+        <span>Jadwal</span>
+      </button>
+
+      <button type="button" data-tab="matchmaker" class="tab-nav-btn flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-[11px] font-medium">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+          <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+          <path d="M4 22h16"></path>
+          <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+          <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+          <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+        </svg>
+        <span>Kompetisi</span>
+      </button>
+
+      <button type="button" data-tab="patungan" class="tab-nav-btn flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-[11px] font-medium">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+          <line x1="2" y1="10" x2="22" y2="10"></line>
+        </svg>
+        <span>Patungan &amp; Kas</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- TOAST -->
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      // --- 1. Render Pola Watermark "PB PERMAKA" ---
+      const watermarkGrid = document.getElementById("watermarkGrid");
+      const wmCount = 18;
+      let wmHTML = "";
+      for (let i = 0; i < wmCount; i++) {
+        wmHTML += `
+          <div class="watermark-item">
+            <span class="watermark-text">PB PERMAKA</span>
+            <span class="watermark-sub">
+              <span class="watermark-line"></span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 18a3 3 0 0 0 3-3H9a3 3 0 0 0 3 3z"></path>
+                <path d="M9 15 6 5l6 2 6-2-3 10"></path>
+              </svg>
+              <span>BADMINTON CLUB</span>
+              <span class="watermark-line"></span>
+            </span>
+          </div>`;
+      }
+      watermarkGrid.innerHTML = wmHTML;
+
+      // --- 2. Kunci localStorage & Data Default ---
+      const KEYS = {
+        THEME: "pb_permaka_theme_light_v1",
+        SCHEDULE: "pb_permaka_schedule_v2",
+        PLAYERS: "pb_permaka_players_v2",
+        PAYMENT_INFO: "pb_permaka_payment_v2",
+        KAS_HISTORY: "pb_permaka_kas_history_v1",
+        GAMES_RECAP: "pb_permaka_games_recap_v1",
+        COMP_ENTRY: "pb_permaka_comp_entry_v1",
+        CLOUD_URL: "pb_permaka_cloud_url_v1",
+      };
+
+      const DEFAULT_SCHEDULE = {
+        time: "Selasa & Jumat, 19.30 – 22.00 WIB",
+        location: "GOR Permaka, Bogor",
+        note: "Main ganda sistem 21 poin. Pemain yang kalah istirahat 1 set untuk gantian.",
+      };
+
+      const DEFAULT_CLOUD_URL = "https://script.google.com/macros/s/AKfycbzFFmS5wwxpR_zkX75RdIte1Yy1qpJ22naOogwYXqsINBRL8rEgSVHrJvm1fauTQqH9/exec";
+
+      const DEFAULT_PLAYERS = [
+        { id: "p1", name: "Sopian", present: true, paid: false, played: 0, wins: 0, points: 0 },
+        { id: "p2", name: "Pemain 2", present: true, paid: false, played: 0, wins: 0, points: 0 },
+        { id: "p3", name: "Pemain 3", present: true, paid: false, played: 0, wins: 0, points: 0 },
+        { id: "p4", name: "Pemain 4", present: true, paid: false, played: 0, wins: 0, points: 0 },
+      ];
+
+      // --- State ---
+      let schedule = { ...DEFAULT_SCHEDULE };
+      let players = [];
+      let kasHistory = [];
+      let gamesRecap = [];
+      let currentMatches = [];
+      let activeSet = 1;
+      let scoreA = 0;
+      let scoreB = 0;
+      let standingsMode = "roundrobin"; // 'roundrobin' | 'knockout'
+      let manualKasType = "in";
+      let lastKasMasuk = 4000;
+      let lastRecapTotalKas = 0;
+      let manualPlayerCountOverride = false;
+      let toastTimer = null;
+
+      // --- Utilitas ---
+      function formatRupiah(num) {
+        const val = Math.round(Number(num) || 0);
+        return "Rp" + val.toLocaleString("id-ID");
+      }
+
+      function getTodayISO() {
+        const d = new Date();
+        const pad = (n) => String(n).padStart(2, "0");
+        return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+      }
+
+      function formatIndoDate(isoStr) {
+        if (!isoStr) return "-";
+        const parts = isoStr.split("-").map(Number);
+        if (parts.length !== 3) return isoStr;
+        const d = new Date(parts[0], parts[1] - 1, parts[2]);
+        return d.toLocaleDateString("id-ID", {
+          weekday: "long",
+          day: "numeric",
+          month: "long",
+          year: "numeric",
+        });
+      }
+
+      function showToast(msg) {
+        const toast = document.getElementById("toast");
+        toast.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+      }
+
+      function loadStorage(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function saveStorage(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+        } catch (e) {}
+      }
+
+      function getPresentPlayers() {
+        return players.filter((p) => p.present);
+      }
+
+      // --- 3. Toggle Light / Dark Mode (Default: Light Mode) ---
+      const root = document.documentElement;
+      const themeToggle = document.getElementById("themeToggle");
+      const themeIcon = document.getElementById("themeIcon");
+      const themeLabel = document.getElementById("themeLabel");
+
+      const sunSVG = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`;
+      const moonSVG = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
+
+      function applyTheme(theme) {
+        if (theme === "dark") {
+          root.setAttribute("data-theme", "dark");
+          themeIcon.innerHTML = sunSVG;
+          themeLabel.textContent = "Light Mode";
+        } else {
+          root.removeAttribute("data-theme");
+          themeIcon.innerHTML = moonSVG;
+          themeLabel.textContent = "Dark Mode";
+        }
+        try {
+          localStorage.setItem(KEYS.THEME, theme);
+        } catch (e) {}
+      }
+
+      themeToggle.addEventListener("click", () => {
+        const isDark = root.getAttribute("data-theme") === "dark";
+        applyTheme(isDark ? "light" : "dark");
+      });
+
+      // --- 4. Navigasi Tab ---
+      const tabNavButtons = document.querySelectorAll("[data-tab]");
+      const tabPanels = document.querySelectorAll(".tab-panel");
+
+      function switchTab(tabName) {
+        tabNavButtons.forEach((btn) => {
+          btn.classList.toggle("active", btn.getAttribute("data-tab") === tabName);
+        });
+        tabPanels.forEach((panel) => {
+          panel.classList.toggle("active", panel.id === `panel-${tabName}`);
+        });
+      }
+
+      tabNavButtons.forEach((btn) => {
+        btn.addEventListener("click", () => switchTab(btn.getAttribute("data-tab")));
+      });
+
+      // --- 5. Tab 1: Jadwal & Pemain ---
+      function renderSchedule() {
+        const timeEl = document.getElementById("scheduleTimeDisplay");
+        const locEl = document.getElementById("scheduleLocationDisplay");
+        const noteEl = document.getElementById("scheduleNoteDisplay");
+        if (timeEl) timeEl.textContent = schedule.time || "-";
+        if (locEl) locEl.textContent = schedule.location || "-";
+        if (noteEl) noteEl.textContent = schedule.note || "-";
+      }
+
+      const editScheduleBtn = document.getElementById("editScheduleBtn");
+      const scheduleView = document.getElementById("scheduleView");
+      const scheduleEditForm = document.getElementById("scheduleEditForm");
+      const scheduleTimeInput = document.getElementById("scheduleTimeInput");
+      const scheduleLocationInput = document.getElementById("scheduleLocationInput");
+      const scheduleNoteInput = document.getElementById("scheduleNoteInput");
+      const cancelEditScheduleBtn = document.getElementById("cancelEditScheduleBtn");
+
+      if (editScheduleBtn && scheduleEditForm) {
+        editScheduleBtn.addEventListener("click", () => {
+          scheduleTimeInput.value = schedule.time || "";
+          scheduleLocationInput.value = schedule.location || "";
+          scheduleNoteInput.value = schedule.note || "";
+          scheduleView.classList.add("hidden");
+          scheduleEditForm.classList.remove("hidden");
+        });
+
+        cancelEditScheduleBtn.addEventListener("click", () => {
+          scheduleEditForm.classList.add("hidden");
+          scheduleView.classList.remove("hidden");
+        });
+
+        scheduleEditForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          schedule.time = scheduleTimeInput.value.trim();
+          schedule.location = scheduleLocationInput.value.trim();
+          schedule.note = scheduleNoteInput.value.trim();
+          saveStorage(KEYS.SCHEDULE, schedule);
+          renderSchedule();
+          scheduleEditForm.classList.add("hidden");
+          scheduleView.classList.remove("hidden");
+          showToast("Jadwal main berhasil disimpan!");
+        });
+      }
+
+      const addPlayerForm = document.getElementById("addPlayerForm");
+      const newPlayerName = document.getElementById("newPlayerName");
+      if (addPlayerForm && newPlayerName) {
+        addPlayerForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const name = newPlayerName.value.trim();
+          if (!name) return;
+          players.push({
+            id: "p_" + Date.now(),
+            name,
+            present: true,
+            paid: false,
+            played: 0,
+            wins: 0,
+            points: 0,
+          });
+          newPlayerName.value = "";
+          manualPlayerCountOverride = false;
+          saveStorage(KEYS.PLAYERS, players);
+          syncAllViews();
+          showToast(`${name} ditambahkan ke daftar pemain!`);
+        });
+      }
+
+      function renderPlayers() {
+        const listEl = document.getElementById("playersList");
+        const emptyEl = document.getElementById("emptyPlayersState");
+        const badgeEl = document.getElementById("presentCountBadge");
+        if (badgeEl) badgeEl.textContent = `${getPresentPlayers().length} Hadir`;
+        if (!listEl) return;
+        listEl.innerHTML = "";
+        if (emptyEl) emptyEl.classList.toggle("hidden", players.length > 0);
+        players.forEach((p) => {
+          const row = document.createElement("div");
+          row.className = "subtle-box rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2";
+          row.innerHTML = `
+            <span class="text-sm font-semibold truncate flex-1">${p.name}</span>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" class="toggle-present-btn text-xs font-bold px-3 py-1 rounded-full ${p.present ? "btn-accent" : "btn-outline"}">
+                ${p.present ? "✓ Hadir" : "Tidak Hadir"}
+              </button>
+              <button type="button" class="delete-player-btn text-xs font-bold px-2 py-1 rounded-lg btn-danger-soft" title="Hapus pemain">✕</button>
+            </div>
+          `;
+          row.querySelector(".toggle-present-btn").addEventListener("click", () => {
+            p.present = !p.present;
+            if (!p.present) p.paid = false;
+            saveStorage(KEYS.PLAYERS, players);
+            syncAllViews();
+          });
+          row.querySelector(".delete-player-btn").addEventListener("click", () => {
+            players = players.filter((item) => item.id !== p.id);
+            saveStorage(KEYS.PLAYERS, players);
+            syncAllViews();
+            showToast(`${p.name} dihapus`);
+          });
+          listEl.appendChild(row);
+        });
+      }
+
+      // --- 6. Tab 2: Kompetisi Badminton (Matchmaker, Bagan, Skor & Klasemen) ---
+      const compEntryFee = document.getElementById("compEntryFee");
+      const compTeamCountInput = document.getElementById("compTeamCountInput");
+      const compWinnerMode = document.getElementById("compWinnerMode");
+      const prizeTypeMoneyBtn = document.getElementById("prizeTypeMoneyBtn");
+      const prizeTypeFoodBtn = document.getElementById("prizeTypeFoodBtn");
+      const foodPrizeInputWrap = document.getElementById("foodPrizeInputWrap");
+      const compFoodPrizeText = document.getElementById("compFoodPrizeText");
+      const prizeCardsGrid = document.getElementById("prizeCardsGrid");
+      const prizeCard1 = document.getElementById("prizeCard1");
+      const prizeCard2 = document.getElementById("prizeCard2");
+      const prizeCard3 = document.getElementById("prizeCard3");
+      const prize1Label = document.getElementById("prize1Label");
+      const prize2Label = document.getElementById("prize2Label");
+      const prize3Label = document.getElementById("prize3Label");
+      const compTotalPoolBadge = document.getElementById("compTotalPoolBadge");
+      const prize1st = document.getElementById("prize1st");
+      const prize2nd = document.getElementById("prize2nd");
+      const prize3rd = document.getElementById("prize3rd");
+      const bracketContainer = document.getElementById("bracketContainer");
+      const resetBracketBtn = document.getElementById("resetBracketBtn");
+      let bracketRounds = [];
+      let prizeType = "money"; // 'money' | 'food'
+
+      function setPrizeType(type) {
+        prizeType = type;
+        prizeTypeMoneyBtn.classList.toggle("active", type === "money");
+        prizeTypeFoodBtn.classList.toggle("active", type === "food");
+        foodPrizeInputWrap.classList.toggle("hidden", type !== "food");
+        updateCompetitionPrizes();
+      }
+
+      prizeTypeMoneyBtn.addEventListener("click", () => setPrizeType("money"));
+      prizeTypeFoodBtn.addEventListener("click", () => setPrizeType("food"));
+
+      function updateCompetitionPrizes() {
+        const fee = Math.max(0, parseFloat(compEntryFee.value) || 0);
+        const teams = Math.max(2, parseInt(compTeamCountInput.value, 10) || 2);
+        const total = fee * teams;
+        const mode = parseInt(compWinnerMode.value, 10) || 3;
+        const foodText = (compFoodPrizeText.value || "").trim() || "Makanan / Traktiran";
+
+        compTotalPoolBadge.textContent = `Total ${formatRupiah(total)}`;
+
+        prizeCard2.classList.toggle("hidden", mode < 2);
+        prizeCard3.classList.toggle("hidden", mode < 3);
+        prizeCardsGrid.className = mode === 1 ? "grid grid-cols-1 gap-2 text-center" : (mode === 2 ? "grid grid-cols-2 gap-2 text-center" : "grid grid-cols-3 gap-2 text-center");
+
+        if (mode === 1) {
+          prize1Label.textContent = prizeType === "food" ? "🥇 Juara 1 (Makanan)" : "🥇 Juara 1 (100%)";
+          prize1st.textContent = prizeType === "food" ? `🍜 ${foodText}` : formatRupiah(total);
+        } else if (mode === 2) {
+          prize1Label.textContent = prizeType === "food" ? "🥇 Juara 1 (Makanan)" : "🥇 Juara 1 (70%)";
+          prize2Label.textContent = prizeType === "food" ? "🥈 Juara 2 (Makanan)" : "🥈 Juara 2 (30%)";
+          prize1st.textContent = prizeType === "food" ? `🍜 ${foodText} (Porsi Utama)` : formatRupiah(total * 0.7);
+          prize2nd.textContent = prizeType === "food" ? `🥤 Minuman / Snack` : formatRupiah(total * 0.3);
+        } else {
+          prize1Label.textContent = prizeType === "food" ? "🥇 Juara 1 (Makanan)" : "🥇 Juara 1 (60%)";
+          prize2Label.textContent = prizeType === "food" ? "🥈 Juara 2 (Makanan)" : "🥈 Juara 2 (30%)";
+          prize3Label.textContent = prizeType === "food" ? "🥉 Juara 3 (Makanan)" : "🥉 Juara 3 (10%)";
+          prize1st.textContent = prizeType === "food" ? `🍜 ${foodText}` : formatRupiah(total * 0.6);
+          prize2nd.textContent = prizeType === "food" ? `🥤 Snack / Minuman` : formatRupiah(total * 0.3);
+          prize3rd.textContent = prizeType === "food" ? `🍦 Es / Cemilan` : formatRupiah(total * 0.1);
+        }
+
+        try { localStorage.setItem(KEYS.COMP_ENTRY, String(fee)); } catch (e) {}
+      }
+
+      compEntryFee.addEventListener("input", updateCompetitionPrizes);
+      compTeamCountInput.addEventListener("input", updateCompetitionPrizes);
+      compWinnerMode.addEventListener("change", updateCompetitionPrizes);
+      compFoodPrizeText.addEventListener("input", updateCompetitionPrizes);
+
+      function buildBracketFromTeams(teams) {
+        bracketRounds = [];
+        if (!teams || teams.length < 2) {
+          renderBracket();
+          return;
+        }
+        let size = 1;
+        while (size < teams.length) size *= 2;
+        const padded = teams.map((t) => ({
+          label: `Tim ${t.number}: ${t.players[0].name} / ${t.players[1].name}`,
+          players: t.players,
+        }));
+        while (padded.length < size) {
+          padded.push({ label: "BYE (Lolos Otomatis)", players: [] });
+        }
+
+        const firstRound = [];
+        for (let i = 0; i < size; i += 2) {
+          const teamA = padded[i];
+          const teamB = padded[i + 1];
+          let winner = null;
+          if (teamB.label.startsWith("BYE") && !teamA.label.startsWith("BYE")) winner = "A";
+          if (teamA.label.startsWith("BYE") && !teamB.label.startsWith("BYE")) winner = "B";
+          firstRound.push({ teamA, teamB, winner });
+        }
+        bracketRounds.push(firstRound);
+
+        let matchCount = firstRound.length / 2;
+        while (matchCount >= 1) {
+          const round = [];
+          for (let i = 0; i < matchCount; i++) {
+            round.push({
+              teamA: { label: "Menunggu Pemenang...", players: [] },
+              teamB: { label: "Menunggu Pemenang...", players: [] },
+              winner: null,
+            });
+          }
+          bracketRounds.push(round);
+          matchCount = matchCount / 2;
+        }
+        propagateBracketWinners();
+        renderBracket();
+      }
+
+      function propagateBracketWinners() {
+        for (let r = 0; r < bracketRounds.length - 1; r++) {
+          const current = bracketRounds[r];
+          const nextRound = bracketRounds[r + 1];
+          current.forEach((m, idx) => {
+            if (!m.winner) return;
+            const winTeam = m.winner === "A" ? m.teamA : m.teamB;
+            const nextMatchIdx = Math.floor(idx / 2);
+            if (idx % 2 === 0) {
+              nextRound[nextMatchIdx].teamA = winTeam;
+            } else {
+              nextRound[nextMatchIdx].teamB = winTeam;
+            }
+          });
+        }
+      }
+
+      function getRoundTitle(rIdx, totalRounds) {
+        const diff = totalRounds - 1 - rIdx;
+        if (diff === 0) return "🏆 FINAL";
+        if (diff === 1) return "Semi Final";
+        if (diff === 2) return "Perempat Final";
+        return `Babak ${rIdx + 1}`;
+      }
+
+      function renderBracket() {
+        bracketContainer.innerHTML = "";
+        if (bracketRounds.length === 0) {
+          bracketContainer.innerHTML = `<div class="subtle-box rounded-xl p-5 text-center text-xs" style="color: var(--text-muted);">Klik <strong>Acak &amp; Buat Bagan</strong> atau buat pertandingan manual di atas untuk menampilkan bagan drawing sistem gugur simetris.</div>`;
+          return;
+        }
+
+        const totalRounds = bracketRounds.length;
+        const finalRound = bracketRounds[totalRounds - 1];
+        const finalMatch = finalRound && finalRound[0] ? finalMatchFallback(finalRound[0]) : null;
+
+        function finalMatchFallback(m) { return m; }
+
+        // Helper untuk membuat 1 kotak pertandingan bergaya Drawing BWF
+        function createMatchBox(m, rIdx, sideClass) {
+          const box = document.createElement("div");
+          box.className = "rounded-xl p-2 space-y-1.5 border shadow-sm";
+          box.style.backgroundColor = "var(--surface)";
+          box.style.borderColor = "var(--border)";
+          const isReady = !m.teamA.label.startsWith("Menunggu") && !m.teamB.label.startsWith("Menunggu") && !m.teamA.label.startsWith("BYE") && !m.teamB.label.startsWith("BYE");
+
+          const makeRow = (team, side) => {
+            const row = document.createElement("div");
+            const isWin = m.winner === side;
+            row.className = "flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg text-[11px] font-semibold";
+            row.style.backgroundColor = isWin ? "var(--accent-soft)" : "var(--surface-subtle)";
+            row.style.border = isWin ? "1px solid var(--accent)" : "1px solid var(--border)";
+            if (sideClass === "right") row.style.flexDirection = "row-reverse";
+
+            const span = document.createElement("span");
+            span.className = "truncate";
+            span.textContent = team.label;
+            row.appendChild(span);
+
+            if (isReady && !m.winner) {
+              const winBtn = document.createElement("button");
+              winBtn.type = "button";
+              winBtn.className = "btn-accent text-[10px] font-bold px-2 py-0.5 rounded shrink-0";
+              winBtn.textContent = "Menang";
+              winBtn.addEventListener("click", () => {
+                m.winner = side;
+                propagateBracketWinners();
+                renderBracket();
+                showToast(`${team.label} lolos ke babak berikutnya!`);
+              });
+              row.appendChild(winBtn);
+            } else if (isWin) {
+              const badge = document.createElement("span");
+              badge.className = "text-[10px] font-extrabold shrink-0";
+              badge.style.color = "var(--accent)";
+              badge.textContent = rIdx === totalRounds - 1 ? "👑" : "✓";
+              row.appendChild(badge);
+            }
+            return row;
+          };
+
+          box.appendChild(makeRow(m.teamA, "A"));
+          box.appendChild(makeRow(m.teamB, "B"));
+          return box;
+        }
+
+        // Wrapper Utama Simetris: Kiri -> SF -> F <- SF <- Kanan
+        const wrap = document.createElement("div");
+        wrap.className = "flex items-stretch justify-between gap-3 min-w-[680px] py-2";
+
+        const leftRounds = [];
+        const rightRounds = [];
+        for (let r = 0; r < totalRounds - 1; r++) {
+          const roundMatches = bracketRounds[r];
+          const half = Math.ceil(roundMatches.length / 2);
+          leftRounds.push({ rIdx: r, matches: roundMatches.slice(0, half) });
+          rightRounds.push({ rIdx: r, matches: roundMatches.slice(half) });
+        }
+
+        // Render Sisi Kiri (Babak Awal -> SF Kiri)
+        leftRounds.forEach((lr) => {
+          const col = document.createElement("div");
+          col.className = "flex-1 flex flex-col justify-around gap-3";
+          const title = document.createElement("p");
+          title.className = "text-[10px] font-extrabold uppercase tracking-wider text-center py-1 rounded-full";
+          title.style.backgroundColor = "var(--accent-soft)";
+          title.style.color = "var(--accent)";
+          title.textContent = lr.rIdx === totalRounds - 2 ? "SF" : getRoundTitle(lr.rIdx, totalRounds);
+          col.appendChild(title);
+
+          lr.matches.forEach((m) => col.appendChild(createMatchBox(m, lr.rIdx, "left")));
+          wrap.appendChild(col);
+        });
+
+        // Kolom Tengah: FINAL (F)
+        if (finalMatch) {
+          const centerCol = document.createElement("div");
+          centerCol.className = "w-[170px] shrink-0 flex flex-col justify-center gap-2";
+          const fBadge = document.createElement("div");
+          fBadge.className = "mx-auto w-9 h-9 rounded-xl flex items-center justify-center text-sm font-black shadow-sm";
+          fBadge.style.backgroundColor = "var(--accent)";
+          fBadge.style.color = "var(--accent-text)";
+          fBadge.textContent = "F";
+          centerCol.appendChild(fBadge);
+
+          const fTitle = document.createElement("p");
+          fTitle.className = "text-[10px] font-extrabold uppercase tracking-widest text-center";
+          fTitle.style.color = "var(--accent)";
+          fTitle.textContent = "FINAL";
+          centerCol.appendChild(fTitle);
+
+          centerCol.appendChild(createMatchBox(finalMatch, totalRounds - 1, "center"));
+          wrap.appendChild(centerCol);
+        }
+
+        // Render Sisi Kanan (SF Kanan -> Babak Awal Kanan, urutan dibalik agar simetris)
+        rightRounds.slice().reverse().forEach((rr) => {
+          const col = document.createElement("div");
+          col.className = "flex-1 flex flex-col justify-around gap-3";
+          const title = document.createElement("p");
+          title.className = "text-[10px] font-extrabold uppercase tracking-wider text-center py-1 rounded-full";
+          title.style.backgroundColor = "var(--accent-soft)";
+          title.style.color = "var(--accent)";
+          title.textContent = rr.rIdx === totalRounds - 2 ? "SF" : getRoundTitle(rr.rIdx, totalRounds);
+          col.appendChild(title);
+
+          rr.matches.forEach((m) => col.appendChild(createMatchBox(m, rr.rIdx, "right")));
+          wrap.appendChild(col);
+        });
+
+        bracketContainer.appendChild(wrap);
+      }
+
+      resetBracketBtn.addEventListener("click", () => {
+        bracketRounds = [];
+        renderBracket();
+        showToast("Bagan sistem gugur direset");
+      });
+
+      const matchPresentCount = document.getElementById("matchPresentCount");
+      const shuffleMatchBtn = document.getElementById("shuffleMatchBtn");
+      const matchModeAutoBtn = document.getElementById("matchModeAutoBtn");
+      const matchModeManualBtn = document.getElementById("matchModeManualBtn");
+      const manualMatchPanel = document.getElementById("manualMatchPanel");
+      const manualT1P1 = document.getElementById("manualT1P1");
+      const manualT1P2 = document.getElementById("manualT1P2");
+      const manualT2P1 = document.getElementById("manualT2P1");
+      const manualT2P2 = document.getElementById("manualT2P2");
+      const createManualMatchBtn = document.getElementById("createManualMatchBtn");
+      const matchResults = document.getElementById("matchResults");
+      const matchEmptyState = document.getElementById("matchEmptyState");
+      const scoreMatchSelectorWrap = document.getElementById("scoreMatchSelectorWrap");
+      const scoreMatchSelect = document.getElementById("scoreMatchSelect");
+      const teamALabel = document.getElementById("teamALabel");
+      const teamBLabel = document.getElementById("teamBLabel");
+      const scoreADisplay = document.getElementById("scoreADisplay");
+      const scoreBDisplay = document.getElementById("scoreBDisplay");
+      const activeSetLabel = document.getElementById("activeSetLabel");
+      const standingsBody = document.getElementById("standingsBody");
+      const modeRoundRobinBtn = document.getElementById("modeRoundRobinBtn");
+      const modeKnockoutBtn = document.getElementById("modeKnockoutBtn");
+      const modeDescription = document.getElementById("modeDescription");
+      const statusColHeader = document.getElementById("statusColHeader");
+
+      function setStandingsMode(mode) {
+        standingsMode = mode;
+        modeRoundRobinBtn.classList.toggle("active", mode === "roundrobin");
+        modeKnockoutBtn.classList.toggle("active", mode === "knockout");
+        statusColHeader.classList.toggle("hidden", mode !== "knockout");
+
+        if (mode === "knockout") {
+          modeDescription.innerHTML = `<strong>Mode Sistem Gugur:</strong> Poin tetap ditambah sesuai <strong>skor aktual</strong> pertandingan, namun tim yang <strong>kalah langsung gugur</strong> dan tidak ikut acak pasangan berikutnya.`;
+        } else {
+          modeDescription.innerHTML = `<strong>Mode Bertemu Semua:</strong> Semua pemain tetap aktif. Poin klasemen ditambah sesuai <strong>skor aktual</strong> (contoh: Tim 1 skor 30, Tim 2 skor 25 → Tim 1 +30 poin, Tim 2 +25 poin).`;
+        }
+        renderStandings();
+      }
+
+      modeRoundRobinBtn.addEventListener("click", () => setStandingsMode("roundrobin"));
+      modeKnockoutBtn.addEventListener("click", () => setStandingsMode("knockout"));
+
+      // Pilihan Mode Matchmaker: Acak Otomatis vs Pilih Sendiri (Manual)
+      function populateManualSelects() {
+        const selects = [manualT1P1, manualT1P2, manualT2P1, manualT2P2];
+        const prevValues = selects.map((s) => s.value);
+        const available = getPresentPlayers().filter((p) => {
+          return standingsMode === "knockout" ? !p.eliminated : true;
+        });
+
+        selects.forEach((sel, idx) => {
+          sel.innerHTML = "";
+          if (available.length === 0) {
+            const opt = document.createElement("option");
+            opt.value = "";
+            opt.textContent = "Tidak ada pemain aktif";
+            sel.appendChild(opt);
+            return;
+          }
+          available.forEach((p) => {
+            const opt = document.createElement("option");
+            opt.value = p.id;
+            opt.textContent = p.name;
+            sel.appendChild(opt);
+          });
+          if (prevValues[idx] && available.some((p) => p.id === prevValues[idx])) {
+            sel.value = prevValues[idx];
+          } else if (available[idx]) {
+            sel.value = available[idx].id;
+          }
+        });
+      }
+
+      function setMatchMode(mode) {
+        const isManual = mode === "manual";
+        matchModeAutoBtn.classList.toggle("active", !isManual);
+        matchModeManualBtn.classList.toggle("active", isManual);
+        manualMatchPanel.classList.toggle("hidden", !isManual);
+        shuffleMatchBtn.classList.toggle("hidden", isManual);
+        if (isManual) populateManualSelects();
+      }
+
+      matchModeAutoBtn.addEventListener("click", () => setMatchMode("auto"));
+      matchModeManualBtn.addEventListener("click", () => setMatchMode("manual"));
+
+      createManualMatchBtn.addEventListener("click", () => {
+        const ids = [manualT1P1.value, manualT1P2.value, manualT2P1.value, manualT2P2.value];
+        if (ids.some((id) => !id)) {
+          showToast("Pilih 4 pemain terlebih dahulu!");
+          return;
+        }
+        const uniqueIds = new Set(ids);
+        if (uniqueIds.size < 4) {
+          showToast("Pemain tidak boleh sama/dobel!");
+          return;
+        }
+        const chosen = ids.map((id) => players.find((p) => p.id === id));
+        const teams = [
+          { number: 1, players: [chosen[0], chosen[1]] },
+          { number: 2, players: [chosen[2], chosen[3]] },
+        ];
+        currentMatches = [
+          {
+            court: 1,
+            teamANum: 1,
+            teamBNum: 2,
+            teamA: teams[0].players,
+            teamB: teams[1].players,
+          },
+        ];
+        compTeamCountInput.value = teams.length;
+        updateCompetitionPrizes();
+        buildBracketFromTeams(teams);
+        renderMatches(teams, [], []);
+        showToast("Pertandingan manual & bagan berhasil dibuat!");
+      });
+
+      function shuffleArray(arr) {
+        const copy = [...arr];
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      function generateMatches() {
+        const present = getPresentPlayers().filter((p) => {
+          return standingsMode === "knockout" ? !p.eliminated : true;
+        });
+        if (present.length < 4) {
+          currentMatches = [];
+          renderMatches([], []);
+          showToast(standingsMode === "knockout" ? "Tersisa kurang dari 4 pemain aktif (belum gugur)!" : "Minimal 4 pemain hadir untuk acak ganda!");
+          return;
+        }
+        const shuffled = shuffleArray(present);
+        const teams = [];
+        let t = 0;
+        let teamNum = 1;
+        while (t + 1 < shuffled.length) {
+          teams.push({
+            number: teamNum++,
+            players: [shuffled[t], shuffled[t + 1]],
+          });
+          t += 2;
+        }
+        const unpaired = shuffled.slice(t);
+
+        currentMatches = [];
+        let m = 0;
+        let court = 1;
+        while (m + 1 < teams.length) {
+          currentMatches.push({
+            court,
+            teamANum: teams[m].number,
+            teamBNum: teams[m + 1].number,
+            teamA: teams[m].players,
+            teamB: teams[m + 1].players,
+          });
+          m += 2;
+          court++;
+        }
+        const waitingTeams = teams.slice(m);
+        compTeamCountInput.value = teams.length;
+        updateCompetitionPrizes();
+        buildBracketFromTeams(teams);
+        renderMatches(teams, waitingTeams, unpaired);
+        showToast(`${teams.length} Tim terbentuk (${currentMatches.length} pertandingan) & bagan siap!`);
+      }
+
+      function renderMatches(teams = [], waitingTeams = [], unpaired = []) {
+        matchResults.innerHTML = "";
+        matchEmptyState.classList.toggle("hidden", teams.length > 0 || currentMatches.length > 0);
+        scoreMatchSelectorWrap.classList.toggle("hidden", currentMatches.length === 0);
+        scoreMatchSelect.innerHTML = "";
+
+        if (teams.length > 0) {
+          const teamsWrap = document.createElement("div");
+          teamsWrap.className = "mb-3";
+          teamsWrap.innerHTML = `<p class="text-[11px] font-bold uppercase tracking-wider mb-2" style="color: var(--text-muted);">Hasil Acak Tim (${teams.length} Tim)</p>`;
+
+          const teamsGrid = document.createElement("div");
+          teamsGrid.className = "grid grid-cols-1 sm:grid-cols-2 gap-2";
+
+          teams.forEach((team) => {
+            const isWaiting = waitingTeams.some((wt) => wt.number === team.number);
+            const tCard = document.createElement("div");
+            tCard.className = "subtle-box rounded-xl px-3 py-2.5 flex items-center justify-between gap-2";
+            tCard.innerHTML = `
+              <div class="min-w-0">
+                <span class="text-[11px] font-extrabold uppercase tracking-wide" style="color: var(--accent);">Tim ${team.number}</span>
+                <p class="text-xs sm:text-sm font-bold truncate">${team.players[0].name} &amp; ${team.players[1].name}</p>
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0" style="${isWaiting ? "background-color: var(--surface); color: var(--text-muted); border: 1px solid var(--border);" : "background-color: var(--accent-soft); color: var(--accent);"}">
+                ${isWaiting ? "Istirahat" : "Main"}
+              </span>
+            `;
+            teamsGrid.appendChild(tCard);
+          });
+
+          teamsWrap.appendChild(teamsGrid);
+          matchResults.appendChild(teamsWrap);
+        }
+
+        if (currentMatches.length > 0) {
+          const matchHeader = document.createElement("p");
+          matchHeader.className = "text-[11px] font-bold uppercase tracking-wider mb-1";
+          matchHeader.style.color = "var(--text-muted)";
+          matchHeader.textContent = "Jadwal Pertandingan (2 vs 2)";
+          matchResults.appendChild(matchHeader);
+        }
+
+        currentMatches.forEach((m, idx) => {
+          const nameA = `${m.teamA[0].name} / ${m.teamA[1].name}`;
+          const nameB = `${m.teamB[0].name} / ${m.teamB[1].name}`;
+          const labelA = m.teamANum ? `Tim ${m.teamANum}` : "Tim A";
+          const labelB = m.teamBNum ? `Tim ${m.teamBNum}` : "Tim B";
+
+          const card = document.createElement("div");
+          card.className = "subtle-box rounded-xl p-3.5";
+          card.innerHTML = `
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--accent);">Court ${m.court}</span>
+              <span class="text-[11px] font-medium" style="color: var(--text-muted);">${labelA} vs ${labelB}</span>
+            </div>
+            <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-2 text-center">
+              <div>
+                <p class="text-[10px] font-bold uppercase" style="color: var(--accent);">${labelA}</p>
+                <div class="text-xs sm:text-sm font-bold">${nameA}</div>
+              </div>
+              <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full" style="background-color: var(--accent-soft); color: var(--accent);">VS</span>
+              <div>
+                <p class="text-[10px] font-bold uppercase" style="color: var(--accent);">${labelB}</p>
+                <div class="text-xs sm:text-sm font-bold">${nameB}</div>
+              </div>
+            </div>
+          `;
+          matchResults.appendChild(card);
+
+          const opt = document.createElement("option");
+          opt.value = String(idx);
+          opt.textContent = `Court ${m.court}: ${labelA} (${nameA}) vs ${labelB} (${nameB})`;
+          scoreMatchSelect.appendChild(opt);
+        });
+
+        if (waitingTeams.length > 0) {
+          const waitBox = document.createElement("div");
+          waitBox.className = "text-xs px-3 py-2 rounded-xl";
+          waitBox.style.backgroundColor = "var(--accent-soft)";
+          waitBox.style.color = "var(--accent)";
+          const waitText = waitingTeams.map((wt) => `Tim ${wt.number} (${wt.players[0].name} & ${wt.players[1].name})`).join(", ");
+          waitBox.innerHTML = `<strong>Tim Istirahat / Menunggu:</strong> ${waitText}`;
+          matchResults.appendChild(waitBox);
+        }
+
+        if (unpaired.length > 0) {
+          const byeBox = document.createElement("div");
+          byeBox.className = "text-xs px-3 py-2 rounded-xl";
+          byeBox.style.backgroundColor = "var(--surface-subtle)";
+          byeBox.style.color = "var(--text-muted)";
+          byeBox.style.border = "1px solid var(--border)";
+          byeBox.innerHTML = `<strong>Cadangan (belum berpasangan):</strong> ${unpaired.map((p) => p.name).join(", ")}`;
+          matchResults.appendChild(byeBox);
+        }
+
+        updateScoreLabels();
+      }
+
+      function updateScoreLabels() {
+        const idx = parseInt(scoreMatchSelect.value, 10);
+        if (!isNaN(idx) && currentMatches[idx]) {
+          const m = currentMatches[idx];
+          const labelA = m.teamANum ? `Tim ${m.teamANum}` : "Tim A";
+          const labelB = m.teamBNum ? `Tim ${m.teamBNum}` : "Tim B";
+          teamALabel.textContent = `${labelA}: ${m.teamA[0].name} / ${m.teamA[1].name}`;
+          teamBLabel.textContent = `${labelB}: ${m.teamB[0].name} / ${m.teamB[1].name}`;
+        } else {
+          teamALabel.textContent = "Tim A";
+          teamBLabel.textContent = "Tim B";
+        }
+      }
+
+      scoreMatchSelect.addEventListener("change", updateScoreLabels);
+      shuffleMatchBtn.addEventListener("click", generateMatches);
+
+      function renderScores() {
+        scoreADisplay.value = scoreA;
+        scoreBDisplay.value = scoreB;
+        activeSetLabel.textContent = `Set ${activeSet}`;
+      }
+
+      scoreADisplay.addEventListener("input", () => {
+        scoreA = Math.max(0, parseInt(scoreADisplay.value, 10) || 0);
+      });
+      scoreADisplay.addEventListener("focus", () => scoreADisplay.select());
+
+      scoreBDisplay.addEventListener("input", () => {
+        scoreB = Math.max(0, parseInt(scoreBDisplay.value, 10) || 0);
+      });
+      scoreBDisplay.addEventListener("focus", () => scoreBDisplay.select());
+
+      document.getElementById("scoreAPlus").addEventListener("click", () => { scoreA++; renderScores(); });
+      document.getElementById("scoreAMinus").addEventListener("click", () => { scoreA = Math.max(0, scoreA - 1); renderScores(); });
+      document.getElementById("scoreBPlus").addEventListener("click", () => { scoreB++; renderScores(); });
+      document.getElementById("scoreBMinus").addEventListener("click", () => { scoreB = Math.max(0, scoreB - 1); renderScores(); });
+      document.getElementById("nextSetBtn").addEventListener("click", () => {
+        activeSet++;
+        scoreA = 0;
+        scoreB = 0;
+        renderScores();
+        showToast(`Lanjut ke Set ${activeSet}`);
+      });
+      document.getElementById("resetScoreBtn").addEventListener("click", () => {
+        scoreA = 0;
+        scoreB = 0;
+        renderScores();
+        showToast("Skor direset");
+      });
+
+      function recordWinner(winnerSide) {
+        const idx = parseInt(scoreMatchSelect.value, 10);
+        if (isNaN(idx) || !currentMatches[idx]) {
+          showToast("Acak pasangan dulu di Matchmaker!");
+          return;
+        }
+        // Selalu baca nilai terbaru langsung dari kotak input skor saat tombol diklik
+        scoreA = Math.max(0, parseInt(scoreADisplay.value, 10) || 0);
+        scoreB = Math.max(0, parseInt(scoreBDisplay.value, 10) || 0);
+
+        const m = currentMatches[idx];
+        const winners = winnerSide === "A" ? m.teamA : m.teamB;
+        const losers = winnerSide === "A" ? m.teamB : m.teamA;
+        const winnerScore = winnerSide === "A" ? scoreA : scoreB;
+        const loserScore = winnerSide === "A" ? scoreB : scoreA;
+
+        winners.forEach((wp) => {
+          const target = players.find((p) => p.id === wp.id);
+          if (target) {
+            target.played = (target.played || 0) + 1;
+            target.wins = (target.wins || 0) + 1;
+            target.points = (target.points || 0) + winnerScore;
+          }
+        });
+
+        losers.forEach((lp) => {
+          const target = players.find((p) => p.id === lp.id);
+          if (target) {
+            target.played = (target.played || 0) + 1;
+            target.points = (target.points || 0) + loserScore;
+            if (standingsMode === "knockout") {
+              target.eliminated = true;
+            }
+          }
+        });
+
+        saveStorage(KEYS.PLAYERS, players);
+        renderStandings();
+        scoreA = 0;
+        scoreB = 0;
+        activeSet++;
+        renderScores();
+        const extra = standingsMode === "knockout" ? " (Tim kalah otomatis gugur)" : "";
+        showToast(`Skor dicatat: Tim ${winnerSide} +${winnerScore}, Lawan +${loserScore}${extra}`);
+      }
+
+      document.getElementById("winABtn").addEventListener("click", () => recordWinner("A"));
+      document.getElementById("winBBtn").addEventListener("click", () => recordWinner("B"));
+
+      function renderStandings() {
+        const sorted = [...players].sort((a, b) => {
+          if (standingsMode === "knockout" && !!a.eliminated !== !!b.eliminated) {
+            return a.eliminated ? 1 : -1;
+          }
+          if ((b.points || 0) !== (a.points || 0)) return (b.points || 0) - (a.points || 0);
+          return (b.wins || 0) - (a.wins || 0);
+        });
+        standingsBody.innerHTML = "";
+        sorted.forEach((p, idx) => {
+          const tr = document.createElement("tr");
+          tr.style.borderBottom = "1px solid var(--border)";
+          if (standingsMode === "knockout" && p.eliminated) {
+            tr.style.opacity = "0.6";
+          }
+          const statusCell = standingsMode === "knockout"
+            ? `<td class="py-2.5 px-2 text-center">
+                 <span class="text-[10px] font-bold px-2 py-0.5 rounded-full" style="${p.eliminated ? "background-color: var(--danger-soft); color: var(--danger);" : "background-color: var(--accent-soft); color: var(--accent);"}">
+                   ${p.eliminated ? "Gugur" : "Aktif"}
+                 </span>
+               </td>`
+            : "";
+          tr.innerHTML = `
+            <td class="py-2.5 pr-2 font-bold" style="color: ${idx === 0 && !p.eliminated ? "var(--accent)" : "var(--text-muted)"};">${idx + 1}</td>
+            <td class="py-2.5 px-2 font-semibold">${p.name}</td>
+            <td class="py-2.5 px-2 text-center">${p.played || 0}</td>
+            <td class="py-2.5 px-2 text-center">${p.wins || 0}</td>
+            ${statusCell}
+            <td class="py-2.5 pl-2 text-right font-extrabold" style="color: var(--accent);">${p.points || 0}</td>
+          `;
+          standingsBody.appendChild(tr);
+        });
+      }
+
+      document.getElementById("resetStandingsBtn").addEventListener("click", () => {
+        players.forEach((p) => { p.played = 0; p.wins = 0; p.points = 0; p.eliminated = false; });
+        saveStorage(KEYS.PLAYERS, players);
+        renderStandings();
+        showToast("Klasemen & status gugur direset");
+      });
+
+      // --- 7. Tab 3: Patungan & Kas ---
+      const playDate = document.getElementById("playDate");
+      const formattedDateLabel = document.getElementById("formattedDateLabel");
+      const kokPrice = document.getElementById("kokPrice");
+      const kokQty = document.getElementById("kokQty");
+      const kokSubtotalBadge = document.getElementById("kokSubtotalBadge");
+      const playerCount = document.getElementById("playerCount");
+      const playerMinus = document.getElementById("playerMinus");
+      const playerPlus = document.getElementById("playerPlus");
+      const syncFromPresentBtn = document.getElementById("syncFromPresentBtn");
+      const quickPatunganPlayerInput = document.getElementById("quickPatunganPlayerInput");
+      const quickPatunganAddBtn = document.getElementById("quickPatunganAddBtn");
+      const patunganPlayerChips = document.getElementById("patunganPlayerChips");
+      const kasPerPerson = document.getElementById("kasPerPerson");
+      const paymentInfo = document.getElementById("paymentInfo");
+      const addGameToRecapBtn = document.getElementById("addGameToRecapBtn");
+      const resetAllGamesBtn = document.getElementById("resetAllGamesBtn");
+      const gamesCountBadge = document.getElementById("gamesCountBadge");
+      const gamesHistoryList = document.getElementById("gamesHistoryList");
+      const emptyGamesState = document.getElementById("emptyGamesState");
+      const recapPerPlayerList = document.getElementById("recapPerPlayerList");
+      const emptyRecapPlayers = document.getElementById("emptyRecapPlayers");
+      const recapTotalCollected = document.getElementById("recapTotalCollected");
+      const recapTotalKas = document.getElementById("recapTotalKas");
+      const addAllGamesKasBtn = document.getElementById("addAllGamesKasBtn");
+      const addAllGamesKasAmount = document.getElementById("addAllGamesKasAmount");
+      const resetPaidStatusBtn = document.getElementById("resetPaidStatusBtn");
+      const waPreview = document.getElementById("waPreview");
+      const copyWaBtn = document.getElementById("copyWaBtn");
+      const addSessionKasBtn = document.getElementById("addSessionKasBtn");
+      const addSessionKasAmount = document.getElementById("addSessionKasAmount");
+      const summaryPlayersBadge = document.getElementById("summaryPlayersBadge");
+      const sumKokQtyText = document.getElementById("sumKokQtyText");
+      const sumKok = document.getElementById("sumKok");
+      const modalPerPerson = document.getElementById("modalPerPerson");
+      const kasPerPersonText = document.getElementById("kasPerPersonText");
+      const perPersonAmount = document.getElementById("perPersonAmount");
+      const roundingNote = document.getElementById("roundingNote");
+      const sumTotalCollected = document.getElementById("sumTotalCollected");
+      const sumKasMasuk = document.getElementById("sumKasMasuk");
+      const totalKasBalance = document.getElementById("totalKasBalance");
+      const kasCountBadge = document.getElementById("kasCountBadge");
+      const kasHistoryList = document.getElementById("kasHistoryList");
+      const emptyKasHistory = document.getElementById("emptyKasHistory");
+      const manualKasForm = document.getElementById("manualKasForm");
+      const manualKasAmount = document.getElementById("manualKasAmount");
+      const manualKasNote = document.getElementById("manualKasNote");
+      const kasTypeIn = document.getElementById("kasTypeIn");
+      const kasTypeOut = document.getElementById("kasTypeOut");
+
+      function getCurrentTimeLabel() {
+        const d = new Date();
+        return d.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+      }
+
+      function computeRecapAggregation() {
+        const map = {};
+        let totalCollected = 0;
+        let totalKas = 0;
+
+        gamesRecap.forEach((g) => {
+          totalCollected += Number(g.totalCollected) || 0;
+          totalKas += Number(g.kasMasuk) || 0;
+
+          (g.players || []).forEach((pName) => {
+            if (!map[pName]) {
+              const existing = players.find((pl) => pl.name === pName);
+              map[pName] = {
+                name: pName,
+                games: 0,
+                totalBill: 0,
+                paid: existing ? !!existing.paid : false,
+              };
+            }
+            map[pName].games += 1;
+            map[pName].totalBill += Number(g.bayarPer) || 0;
+          });
+        });
+
+        const list = Object.values(map).sort((a, b) => b.totalBill - a.totalBill);
+        return { list, totalCollected, totalKas };
+      }
+
+      function renderGamesRecap() {
+        gamesCountBadge.textContent = `${gamesRecap.length} Game`;
+        gamesHistoryList.innerHTML = "";
+        emptyGamesState.classList.toggle("hidden", gamesRecap.length > 0);
+
+        gamesRecap.forEach((g, idx) => {
+          const row = document.createElement("div");
+          row.className = "subtle-box rounded-xl px-3.5 py-2.5 flex items-start justify-between gap-2.5";
+
+          const left = document.createElement("div");
+          left.className = "min-w-0 flex-1";
+          left.innerHTML = `
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-xs font-extrabold" style="color: var(--accent);">Game ${idx + 1}</span>
+              <span class="text-[11px]" style="color: var(--text-muted);">${g.timeLabel || ""} • ${g.kokQty} kok</span>
+            </div>
+            <p class="text-xs font-semibold mt-0.5 break-words" style="color: var(--text-main);">
+              Pemain: ${(g.players || []).join(", ")}
+            </p>
+            <p class="text-[11px] mt-0.5" style="color: var(--text-muted);">
+              ${formatRupiah(g.bayarPer)}/orang (Modal ${formatRupiah(g.modalPer)} + Kas ${formatRupiah(g.kasAdd)}) • Kas masuk +${formatRupiah(g.kasMasuk)}
+            </p>
+          `;
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "text-[11px] font-bold px-2 py-1 rounded-lg btn-danger-soft shrink-0";
+          delBtn.textContent = "Hapus";
+          delBtn.addEventListener("click", () => {
+            gamesRecap = gamesRecap.filter((item) => item.id !== g.id);
+            saveStorage(KEYS.GAMES_RECAP, gamesRecap);
+            renderGamesRecap();
+            calculatePatungan();
+            showToast(`Game ${idx + 1} dihapus dari rekap`);
+          });
+
+          row.appendChild(left);
+          row.appendChild(delBtn);
+          gamesHistoryList.appendChild(row);
+        });
+
+        const { list, totalCollected, totalKas } = computeRecapAggregation();
+        lastRecapTotalKas = Math.round(totalKas);
+
+        recapPerPlayerList.innerHTML = "";
+        emptyRecapPlayers.classList.toggle("hidden", list.length > 0);
+
+        list.forEach((item) => {
+          const row = document.createElement("div");
+          row.className = "subtle-box rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2.5";
+
+          const left = document.createElement("div");
+          left.className = "min-w-0 flex-1";
+          left.innerHTML = `
+            <p class="text-sm font-bold truncate" style="color: var(--text-main);">${item.name} — ${item.games} game</p>
+            <p class="text-xs font-semibold" style="color: var(--accent);">Total ${formatRupiah(item.totalBill)}</p>
+          `;
+
+          const statusBtn = document.createElement("button");
+          statusBtn.type = "button";
+          statusBtn.className = "text-[11px] font-bold px-3 py-1.5 rounded-full shrink-0 transition-colors";
+          if (item.paid) {
+            statusBtn.style.backgroundColor = "var(--accent-soft)";
+            statusBtn.style.color = "var(--accent)";
+            statusBtn.textContent = "✓ Lunas";
+          } else {
+            statusBtn.style.backgroundColor = "var(--surface)";
+            statusBtn.style.color = "var(--text-muted)";
+            statusBtn.style.border = "1px solid var(--border)";
+            statusBtn.textContent = "Belum";
+          }
+          statusBtn.addEventListener("click", () => {
+            const target = players.find((p) => p.name === item.name);
+            if (target) {
+              target.paid = !target.paid;
+              saveStorage(KEYS.PLAYERS, players);
+            }
+            renderGamesRecap();
+            calculatePatungan();
+          });
+
+          row.appendChild(left);
+          row.appendChild(statusBtn);
+          recapPerPlayerList.appendChild(row);
+        });
+
+        recapTotalCollected.textContent = formatRupiah(totalCollected);
+        recapTotalKas.textContent = (totalKas >= 0 ? "+" : "") + formatRupiah(totalKas);
+        addAllGamesKasAmount.textContent = `(${totalKas >= 0 ? "+" : ""}${formatRupiah(totalKas)})`;
+        addAllGamesKasBtn.disabled = totalKas <= 0;
+        addAllGamesKasBtn.style.opacity = totalKas <= 0 ? "0.55" : "1";
+      }
+
+      addGameToRecapBtn.addEventListener("click", () => {
+        const present = getPresentPlayers();
+        if (present.length === 0) {
+          showToast("Aktifkan minimal 1 pemain dulu!");
+          return;
+        }
+        const pKok = Math.max(0, parseFloat(kokPrice.value) || 0);
+        const qKok = Math.max(0, parseFloat(kokQty.value) || 0);
+        const kokSubtotal = pKok * qKok;
+        const cntPlayers = Math.max(1, parseInt(playerCount.value, 10) || present.length);
+        const kasAdd = Math.max(0, parseFloat(kasPerPerson.value) || 0);
+        const modalPer = Math.round(kokSubtotal / cntPlayers);
+        const bayarPer = Math.round(kokSubtotal / cntPlayers + kasAdd);
+        const playerNames = present.map((p) => p.name);
+        const totalCollected = bayarPer * playerNames.length;
+        const kasMasuk = totalCollected - kokSubtotal;
+
+        gamesRecap.push({
+          id: "g_" + Date.now(),
+          date: formatIndoDate(playDate.value),
+          timeLabel: getCurrentTimeLabel(),
+          kokPrice: pKok,
+          kokQty: qKok,
+          modalPer,
+          kasAdd,
+          bayarPer,
+          totalCollected,
+          kasMasuk,
+          players: playerNames,
+        });
+
+        saveStorage(KEYS.GAMES_RECAP, gamesRecap);
+        renderGamesRecap();
+        calculatePatungan();
+        showToast(`Game ${gamesRecap.length} berhasil masuk ke rekap!`);
+      });
+
+      resetAllGamesBtn.addEventListener("click", () => {
+        if (gamesRecap.length === 0) {
+          showToast("Daftar game sudah kosong");
+          return;
+        }
+        gamesRecap = [];
+        saveStorage(KEYS.GAMES_RECAP, gamesRecap);
+        renderGamesRecap();
+        calculatePatungan();
+        showToast("Semua game di rekap telah direset");
+      });
+
+      addAllGamesKasBtn.addEventListener("click", () => {
+        if (lastRecapTotalKas <= 0) {
+          showToast("Belum ada total kas dari rekap game");
+          return;
+        }
+        kasHistory.unshift({
+          id: "k_" + Date.now(),
+          date: formatIndoDate(playDate.value),
+          type: "in",
+          amount: lastRecapTotalKas,
+          note: `Rekap Kas ${gamesRecap.length} Game PB Permaka`,
+        });
+        saveStorage(KEYS.KAS_HISTORY, kasHistory);
+        renderKasHistory();
+        showToast(`+${formatRupiah(lastRecapTotalKas)} masuk ke Saldo Klub!`);
+      });
+
+      function addQuickPatunganPlayer() {
+        const name = quickPatunganPlayerInput.value.trim();
+        if (!name) return;
+        players.push({
+          id: "p_" + Date.now(),
+          name,
+          present: true,
+          paid: false,
+          played: 0,
+          wins: 0,
+          points: 0,
+        });
+        quickPatunganPlayerInput.value = "";
+        manualPlayerCountOverride = false;
+        saveStorage(KEYS.PLAYERS, players);
+        syncAllViews();
+        showToast(`${name} ikut patungan!`);
+      }
+
+      quickPatunganAddBtn.addEventListener("click", addQuickPatunganPlayer);
+      quickPatunganPlayerInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          addQuickPatunganPlayer();
+        }
+      });
+
+      function renderPatunganPlayerChips() {
+        patunganPlayerChips.innerHTML = "";
+        if (players.length === 0) {
+          patunganPlayerChips.innerHTML = `<span class="text-xs" style="color: var(--text-muted);">Belum ada pemain. Tambahkan nama di atas.</span>`;
+          return;
+        }
+        players.forEach((p) => {
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = "px-3 py-1.5 rounded-full text-xs font-bold inline-flex items-center gap-1.5 transition-all";
+          if (p.present) {
+            chip.style.backgroundColor = "var(--accent)";
+            chip.style.color = "var(--accent-text)";
+            chip.style.border = "1px solid var(--accent)";
+            chip.textContent = `✓ ${p.name}`;
+          } else {
+            chip.style.backgroundColor = "var(--surface)";
+            chip.style.color = "var(--text-muted)";
+            chip.style.border = "1px solid var(--border)";
+            chip.textContent = `+ ${p.name}`;
+          }
+          chip.addEventListener("click", () => {
+            p.present = !p.present;
+            if (!p.present) p.paid = false;
+            manualPlayerCountOverride = false;
+            saveStorage(KEYS.PLAYERS, players);
+            syncAllViews();
+          });
+          patunganPlayerChips.appendChild(chip);
+        });
+      }
+
+      function calculatePatungan() {
+        const dateText = formatIndoDate(playDate.value);
+        formattedDateLabel.textContent = dateText;
+
+        const pKok = Math.max(0, parseFloat(kokPrice.value) || 0);
+        const qKok = Math.max(0, parseFloat(kokQty.value) || 0);
+        const kokSubtotal = pKok * qKok;
+
+        const cntPlayers = Math.max(1, parseInt(playerCount.value, 10) || 1);
+        const kasAdd = Math.max(0, parseFloat(kasPerPerson.value) || 0);
+
+        const rawModalPer = kokSubtotal / cntPlayers;
+        const modalPer = Math.round(rawModalPer);
+        const bayarPer = Math.round(rawModalPer + kasAdd);
+        const totalCollected = bayarPer * cntPlayers;
+        const totalKasMasuk = totalCollected - kokSubtotal;
+        lastKasMasuk = Math.round(totalKasMasuk);
+
+        kokSubtotalBadge.textContent = `Modal ${formatRupiah(kokSubtotal)}`;
+        summaryPlayersBadge.textContent = `${cntPlayers} pemain`;
+        sumKokQtyText.textContent = qKok;
+        sumKok.textContent = formatRupiah(kokSubtotal);
+        modalPerPerson.textContent = formatRupiah(modalPer);
+        kasPerPersonText.textContent = `+${formatRupiah(kasAdd)}`;
+        perPersonAmount.textContent = formatRupiah(bayarPer);
+        roundingNote.textContent = `Modal ${formatRupiah(modalPer)} + Kas ${formatRupiah(kasAdd)}`;
+        sumTotalCollected.textContent = formatRupiah(totalCollected);
+        sumKasMasuk.textContent = (totalKasMasuk >= 0 ? "+" : "") + formatRupiah(totalKasMasuk);
+        addSessionKasAmount.textContent = `(${totalKasMasuk >= 0 ? "+" : ""}${formatRupiah(totalKasMasuk)})`;
+        addSessionKasBtn.disabled = totalKasMasuk <= 0;
+        addSessionKasBtn.style.opacity = totalKasMasuk <= 0 ? "0.55" : "1";
+
+        const payText = paymentInfo.value.trim();
+        try { localStorage.setItem(KEYS.PAYMENT_INFO, payText); } catch (e) {}
+
+        const present = getPresentPlayers();
+        const lines = [
+          `🏸 *REKAP PATUNGAN & KAS PB PERMAKA*`,
+          `📅 ${dateText}`,
+          ``,
+        ];
+
+        if (gamesRecap.length > 0) {
+          lines.push(`*Riwayat Game (${gamesRecap.length} Game):*`);
+          gamesRecap.forEach((g, idx) => {
+            lines.push(`• Game ${idx + 1} (${g.kokQty} kok): ${(g.players || []).join(", ")} — ${formatRupiah(g.bayarPer)}/orang`);
+          });
+
+          const { list, totalCollected: recapCollected, totalKas: recapKas } = computeRecapAggregation();
+          lines.push(``);
+          lines.push(`*Total Tagihan per Pemain:*`);
+          list.forEach((item) => {
+            lines.push(`- ${item.name} (${item.games} game): ${formatRupiah(item.totalBill)} [${item.paid ? "Lunas ✅" : "Belum ⏳"}]`);
+          });
+          lines.push(``);
+          lines.push(`💰 *Total terkumpul: ${formatRupiah(recapCollected)}*`);
+          lines.push(`🏦 *Total uang kas masuk: +${formatRupiah(recapKas)}*`);
+        } else {
+          lines.push(`🪶 Kok: ${qKok} kok × ${formatRupiah(pKok)} = ${formatRupiah(kokSubtotal)}`);
+          lines.push(`👥 Dibagi: ${cntPlayers} pemain`);
+          lines.push(`💵 Modal per orang: ${formatRupiah(modalPer)}`);
+          lines.push(`👉 *Bayar per orang: ${formatRupiah(bayarPer)}* (Modal + Kas ${formatRupiah(kasAdd)})`);
+          lines.push(``);
+          lines.push(`💰 *Total terkumpul: ${formatRupiah(totalCollected)}*`);
+          lines.push(`🏦 *Uang kas masuk: +${formatRupiah(totalKasMasuk)}*`);
+
+          if (present.length > 0) {
+            lines.push(``);
+            lines.push(`*Rincian Siapa Bayar Berapa:*`);
+            present.forEach((p) => {
+              lines.push(`- ${p.name}: ${formatRupiah(bayarPer)} [${p.paid ? "Lunas ✅" : "Belum ⏳"}]`);
+            });
+          }
+        }
+
+        if (payText) {
+          lines.push(``);
+          lines.push(`💳 Pembayaran: ${payText}`);
+        }
+        lines.push(``);
+        lines.push(`Terima kasih semuanya! 🙏`);
+        waPreview.textContent = lines.join("\n");
+      }
+
+      resetPaidStatusBtn.addEventListener("click", () => {
+        players.forEach((p) => { p.paid = false; });
+        saveStorage(KEYS.PLAYERS, players);
+        renderGamesRecap();
+        calculatePatungan();
+        showToast("Status pembayaran direset");
+      });
+
+      // Dompet / Saldo Uang Kas
+      function setManualKasType(type) {
+        manualKasType = type;
+        kasTypeIn.classList.toggle("active", type === "in");
+        kasTypeOut.classList.toggle("active", type === "out");
+      }
+
+      kasTypeIn.addEventListener("click", () => setManualKasType("in"));
+      kasTypeOut.addEventListener("click", () => setManualKasType("out"));
+
+      function renderKasHistory() {
+        const balance = kasHistory.reduce((acc, item) => {
+          return item.type === "in" ? acc + item.amount : acc - item.amount;
+        }, 0);
+
+        totalKasBalance.textContent = (balance < 0 ? "-" : "") + formatRupiah(Math.abs(balance));
+        kasCountBadge.textContent = `${kasHistory.length} Transaksi`;
+
+        kasHistoryList.innerHTML = "";
+        emptyKasHistory.classList.toggle("hidden", kasHistory.length > 0);
+
+        kasHistory.forEach((item) => {
+          const row = document.createElement("div");
+          row.className = "subtle-box rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2.5";
+
+          const left = document.createElement("div");
+          left.className = "min-w-0 flex-1";
+          left.innerHTML = `
+            <p class="text-xs sm:text-sm font-semibold truncate">${item.note}</p>
+            <p class="text-[11px]" style="color: var(--text-muted);">${item.date}</p>
+          `;
+
+          const right = document.createElement("div");
+          right.className = "flex items-center gap-2 shrink-0";
+
+          const amt = document.createElement("span");
+          amt.className = "text-xs sm:text-sm font-extrabold tabular-nums";
+          amt.style.color = item.type === "in" ? "var(--accent)" : "var(--danger)";
+          amt.textContent = `${item.type === "in" ? "+" : "−"}${formatRupiah(item.amount)}`;
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "text-xs font-bold px-1.5 py-0.5 rounded-lg";
+          delBtn.style.color = "var(--text-muted)";
+          delBtn.textContent = "✕";
+          delBtn.addEventListener("click", () => {
+            kasHistory = kasHistory.filter((k) => k.id !== item.id);
+            saveStorage(KEYS.KAS_HISTORY, kasHistory);
+            renderKasHistory();
+            showToast("Transaksi kas dihapus");
+          });
+
+          right.appendChild(amt);
+          right.appendChild(delBtn);
+          row.appendChild(left);
+          row.appendChild(right);
+          kasHistoryList.appendChild(row);
+        });
+      }
+
+      addSessionKasBtn.addEventListener("click", () => {
+        if (lastKasMasuk <= 0) {
+          showToast("Tidak ada selisih kas untuk disimpan");
+          return;
+        }
+        const qKok = Math.max(0, parseFloat(kokQty.value) || 0);
+        const cntPlayers = Math.max(1, parseInt(playerCount.value, 10) || 1);
+        kasHistory.unshift({
+          id: "k_" + Date.now(),
+          date: formatIndoDate(playDate.value),
+          type: "in",
+          amount: lastKasMasuk,
+          note: `Kas sesi main (${qKok} kok, ${cntPlayers} pemain)`,
+        });
+        saveStorage(KEYS.KAS_HISTORY, kasHistory);
+        renderKasHistory();
+        showToast(`+${formatRupiah(lastKasMasuk)} masuk ke Saldo Kas!`);
+      });
+
+      manualKasForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const amt = Math.max(0, parseFloat(manualKasAmount.value) || 0);
+        const note = manualKasNote.value.trim();
+        if (amt <= 0 || !note) return;
+
+        kasHistory.unshift({
+          id: "k_" + Date.now(),
+          date: formatIndoDate(playDate.value),
+          type: manualKasType,
+          amount: Math.round(amt),
+          note,
+        });
+        manualKasAmount.value = "";
+        manualKasNote.value = "";
+        saveStorage(KEYS.KAS_HISTORY, kasHistory);
+        renderKasHistory();
+        showToast(manualKasType === "in" ? "Pemasukan kas dicatat!" : "Pengeluaran kas dicatat!");
+      });
+
+      // Copy Teks WhatsApp (menggunakan fallback execCommand agar aman di iframe)
+      copyWaBtn.addEventListener("click", () => {
+        const text = waPreview.textContent;
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast("Teks WhatsApp berhasil disalin!");
+        } catch (err) {
+          showToast("Gagal menyalin teks");
+        }
+        document.body.removeChild(ta);
+      });
+
+      [playDate, kokPrice, kokQty, kasPerPerson, paymentInfo].forEach((el) => {
+        el.addEventListener("input", calculatePatungan);
+        el.addEventListener("change", calculatePatungan);
+      });
+
+      function syncAllViews() {
+        renderPlayers();
+        renderPatunganPlayerChips();
+        matchPresentCount.textContent = getPresentPlayers().length;
+        populateManualSelects();
+        renderStandings();
+        if (!manualPlayerCountOverride) {
+          playerCount.value = Math.max(1, getPresentPlayers().length);
+        }
+        calculatePatungan();
+      }
+
+      // --- Inisialisasi Awal ---
+      const cloudScriptUrl = document.getElementById("cloudScriptUrl");
+      const cloudPullBtn = document.getElementById("cloudPullBtn");
+      const cloudPushBtn = document.getElementById("cloudPushBtn");
+      const cloudStatusBadge = document.getElementById("cloudStatusBadge");
+      const cloudLastSyncText = document.getElementById("cloudLastSyncText");
+
+      function updateCloudBadge(text, isConnected) {
+        if (!cloudStatusBadge) return;
+        cloudStatusBadge.textContent = text;
+        cloudStatusBadge.style.backgroundColor = isConnected ? "var(--accent-soft)" : "var(--surface-subtle)";
+        cloudStatusBadge.style.color = isConnected ? "var(--accent)" : "var(--text-muted)";
+      }
+
+      if (cloudScriptUrl) {
+        try {
+          const savedUrl = localStorage.getItem(KEYS.CLOUD_URL) || DEFAULT_CLOUD_URL;
+          if (savedUrl) {
+            cloudScriptUrl.value = savedUrl;
+            updateCloudBadge("Siap", true);
+          }
+        } catch (e) {}
+
+        cloudScriptUrl.addEventListener("input", () => {
+          const url = cloudScriptUrl.value.trim();
+          try { localStorage.setItem(KEYS.CLOUD_URL, url); } catch (e) {}
+          updateCloudBadge(url ? "Siap" : "Lokal", Boolean(url));
+        });
+      }
+
+      async function pushToCloud() {
+        const url = (cloudScriptUrl?.value || "").trim();
+        if (!url) {
+          showToast("Tempel dulu URL Web App Google Apps Script!");
+          return;
+        }
+        try {
+          cloudPushBtn.disabled = true;
+          cloudPushBtn.textContent = "Menyimpan...";
+          const payload = {
+            schedule,
+            players,
+            kasHistory,
+            gamesRecap,
+            paymentInfo: paymentInfo.value.trim(),
+            compEntryFee: compEntryFee.value,
+          };
+          const res = await fetch(url, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload),
+          });
+          const json = await res.json();
+          if (json.status === "ok") {
+            updateCloudBadge("Tersinkron", true);
+            const now = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+            cloudLastSyncText.textContent = `Terakhir disimpan ke Google Sheets pukul ${now} WIB.`;
+            showToast("Data berhasil disimpan ke Cloud!");
+          } else {
+            throw new Error(json.message || "Gagal menyimpan");
+          }
+        } catch (err) {
+          updateCloudBadge("Gagal", false);
+          showToast("Gagal simpan ke Cloud. Cek URL Apps Script!");
+        } finally {
+          cloudPushBtn.disabled = false;
+          cloudPushBtn.textContent = "⬆ Simpan ke Cloud";
+        }
+      }
+
+      async function pullFromCloud() {
+        const url = (cloudScriptUrl?.value || "").trim();
+        if (!url) {
+          showToast("Tempel dulu URL Web App Google Apps Script!");
+          return;
+        }
+        try {
+          cloudPullBtn.disabled = true;
+          cloudPullBtn.textContent = "Menarik...";
+          const res = await fetch(url);
+          const json = await res.json();
+          if (json.status === "ok" && json.data) {
+            const d = json.data;
+            if (d.schedule) { schedule = d.schedule; saveStorage(KEYS.SCHEDULE, schedule); renderSchedule(); }
+            if (Array.isArray(d.players) && d.players.length > 0) { players = d.players; saveStorage(KEYS.PLAYERS, players); }
+            if (Array.isArray(d.kasHistory)) { kasHistory = d.kasHistory; saveStorage(KEYS.KAS_HISTORY, kasHistory); renderKasHistory(); }
+            if (Array.isArray(d.gamesRecap)) { gamesRecap = d.gamesRecap; saveStorage(KEYS.GAMES_RECAP, gamesRecap); renderGamesRecap(); }
+            if (typeof d.paymentInfo === "string") { paymentInfo.value = d.paymentInfo; try { localStorage.setItem(KEYS.PAYMENT_INFO, d.paymentInfo); } catch (e) {} }
+            if (d.compEntryFee !== undefined) { compEntryFee.value = d.compEntryFee; updateCompetitionPrizes(); }
+            syncAllViews();
+            updateCloudBadge("Tersinkron", true);
+            const now = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+            cloudLastSyncText.textContent = `Terakhir ditarik dari Google Sheets pukul ${now} WIB.`;
+            showToast("Data terbaru berhasil ditarik dari Cloud!");
+          } else {
+            throw new Error(json.message || "Data kosong");
+          }
+        } catch (err) {
+          updateCloudBadge("Gagal", false);
+          showToast("Gagal menarik data. Cek URL Apps Script!");
+        } finally {
+          cloudPullBtn.disabled = false;
+          cloudPullBtn.textContent = "⬇ Tarik dari Cloud";
+        }
+      }
+
+      if (cloudPushBtn) cloudPushBtn.addEventListener("click", pushToCloud);
+      if (cloudPullBtn) cloudPullBtn.addEventListener("click", pullFromCloud);
+
+      let savedTheme = "light";
+      try { savedTheme = localStorage.getItem(KEYS.THEME) || "light"; } catch (e) {}
+      applyTheme(savedTheme);
+
+      schedule = loadStorage(KEYS.SCHEDULE, DEFAULT_SCHEDULE);
+      renderSchedule();
+
+      const loadedPlayers = loadStorage(KEYS.PLAYERS, null);
+      players = Array.isArray(loadedPlayers) && loadedPlayers.length > 0 ? loadedPlayers : DEFAULT_PLAYERS;
+
+      const loadedKas = loadStorage(KEYS.KAS_HISTORY, null);
+      kasHistory = Array.isArray(loadedKas) ? loadedKas : [];
+      renderKasHistory();
+
+      const loadedGames = loadStorage(KEYS.GAMES_RECAP, null);
+      gamesRecap = Array.isArray(loadedGames) ? loadedGames : [];
+      renderGamesRecap();
+
+      playDate.value = getTodayISO();
+      try {
+        const savedPay = localStorage.getItem(KEYS.PAYMENT_INFO);
+        if (savedPay) paymentInfo.value = savedPay;
+        const savedCompEntry = localStorage.getItem(KEYS.COMP_ENTRY);
+        if (savedCompEntry !== null) compEntryFee.value = savedCompEntry;
+      } catch (e) {}
+
+      updateCompetitionPrizes();
+      syncAllViews();
+    })();
+  </script>
+</body>
+</html>
